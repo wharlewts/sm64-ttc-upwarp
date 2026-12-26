@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Super Mario 64 (Japan)",
+  "platform": "Nintendo 64 (VR4300i MIPS III, big-endian)",
+  "region": "JP",
+  "level": {
+    "name": "Tick Tock Clock",
+    "enum": "LEVEL_TTC",
+    "level_num": 14,
+    "course_num": 14,
+    "area_index": 1,
+    "clock_speed_settings": {
+      "0": "TTC_SPEED_SLOW",
+      "1": "TTC_SPEED_FAST",
+      "2": "TTC_SPEED_RANDOM",
+      "3": "TTC_SPEED_STOPPED"
+    }
+  },
+  "rom_identity": {
+    "rom_format": "big-endian z64 (unmodified retail image, not included in this repository)",
+    "rom_md5": "85d61f5525af708c9f1e84dce6dc10e9",
+    "matching_elf_sha256": "f4fc74fdd9cbe91f8c9d5e2044416293d2f6aa836d06954e7adbb26faf9e58a8",
+    "matching_decomp_commit": "9921382a68bb0c865e5e45eb594d9c64db59b1af",
+    "copyright_notice": "No ROM bytes, disassembled copyrighted code, or game assets are stored in this repository."
+  },
+  "key_addresses": {
+    "gMarioStates_0": {
+      "virtual_addr": "0x80339E00",
+      "physical_addr": "0x00339E00",
+      "size_bytes": 200,
+      "end_virtual_addr": "0x80339EC7",
+      "notes": "Primary MarioState struct"
+    },
+    "gMarioStates_0_pos_y": {
+      "virtual_addr": "0x80339E40",
+      "physical_addr": "0x00339E40",
+      "struct_offset": "+0x40",
+      "type": "f32",
+      "vr4300_dcache_index": 484,
+      "vr4300_dcache_tag": "0x19C",
+      "notes": "Target of single-bit hardware fault hypothesis (bit 24 flip: 0xC5837800 -> 0xC4837800)"
+    },
+    "gMarioStates_0_vel_y": {
+      "virtual_addr": "0x80339E4C",
+      "physical_addr": "0x00339E4C",
+      "struct_offset": "+0x4C",
+      "type": "f32"
+    },
+    "gMarioStates_0_forwardVel": {
+      "virtual_addr": "0x80339E54",
+      "physical_addr": "0x00339E54",
+      "struct_offset": "+0x54",
+      "type": "f32"
+    },
+    "gMarioStates_0_floor": {
+      "virtual_addr": "0x80339E68",
+      "physical_addr": "0x00339E68",
+      "struct_offset": "+0x68",
+      "type": "struct Surface *"
+    },
+    "gMarioStates_0_floorHeight": {
+      "virtual_addr": "0x80339E70",
+      "physical_addr": "0x00339E70",
+      "struct_offset": "+0x70",
+      "type": "f32"
+    },
+    "gMarioObject": {
+      "virtual_addr": "0x8035FDE8",
+      "physical_addr": "0x0035FDE8",
+      "size_bytes": 4,
+      "type": "struct Object *"
+    },
+    "gMarioPlatform": {
+      "virtual_addr": "0x8032FED4",
+      "physical_addr": "0x0032FED4",
+      "size_bytes": 4,
+      "type": "struct Object *",
+      "notes": "In VERSION_JP, spawn_objects_from_info omits clear_mario_platform()"
+    },
+    "gTTCSpeedSetting": {
+      "virtual_addr": "0x8035FEE8",
+      "physical_addr": "0x0035FEE8",
+      "size_bytes": 2,
+      "type": "s16"
+    },
+    "gBodyStates_0_heldObjLastPosition": {
+      "virtual_addr": "0x8033A058",
+      "physical_addr": "0x0033A058",
+      "size_bytes": 12,
+      "type": "Vec3f",
+      "notes": "HOLP; survives cross-level transitions"
+    },
+    "floor_null_fallback_pc": {
+      "virtual_addr": "0x802538BC",
+      "function": "update_mario_geometry_inputs",
+      "notes": "When m->floor == NULL, copies m->marioObj->header.gfx.pos back into m->pos"
+    },
+    "code_sections": {
+      "main_text": ["0x80246000", "0x8032C61F"],
+      "engine_text": ["0x80378800", "0x80385F8F"]
+    },
+    "thread_stacks": {
+      "gIdleThreadStack": ["0x80200A00", "0x802011FF"],
+      "gThread3Stack": ["0x80201200", "0x802031FF"],
+      "gThread4Stack": ["0x80203200", "0x802051FF"],
+      "gThread5Stack": ["0x80205200", "0x802071FF"],
+      "piMgrStack": ["0x80364CB0", "0x80365CAF"]
+    },
+    "ttc_notable_object_slots": {
+      "slot_46_bottom_spinner": {
+        "slot": 46,
+        "virtual_addr": "0x80342E58",
+        "behavior": "bhvTTCSpinner"
+      },
+      "slot_68_upper_elevator": {
+        "slot": 68,
+        "behavior": "bhvTTCElevator",
+        "approx_pos": [-1179.0, 465.0, 1413.0]
+      },
+      "slot_69_lower_elevator": {
+        "slot": 69,
+        "behavior": "bhvTTCElevator",
+        "approx_pos": [-1524.0, -1434.0, 1129.0]
+      },
+      "slot_71_pit_block": {
+        "slot": 71,
+        "behavior": "bhvTTCPitBlock"
+      },
+      "slot_101_bottom_exclamation_box": {
+        "slot": 101,
+        "virtual_addr": "0x8034B0F8",
+        "behavior": "bhvExclamationBox",
+        "pos": [280.0, -4920.0, 1660.0]
+      },
+      "slot_116_top_thwomp": {
+        "slot": 116,
+        "behavior": "bhvThwomp",
+        "pos": [1919.0, 6191.0, 1919.0]
+      },
+      "slot_119_mario_object": {
+        "slot": 119,
+        "virtual_addr": "0x8034DBB8",
+        "behavior": "bhvMario"
+      }
+    }
+  }
+}

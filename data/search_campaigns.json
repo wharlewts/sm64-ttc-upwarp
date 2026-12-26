@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "totals": {
+    "completed_campaigns": 11,
+    "in_progress_campaigns": 2,
+    "completed_runs": 37780849,
+    "completed_frames": 556807987,
+    "in_progress_runs": 8944868,
+    "in_progress_frames": 267610407,
+    "controller_only_upwarps": 0
+  },
+  "campaigns": [
+    {
+      "id": "CAMP-1A-SLOT68",
+      "name": "Upper Elevator (Slot 68) Normal-Landing BLJ Assault",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [1],
+      "target_scope": "Slot 68 bhvTTCElevator (Fast clock, 100% pause-buffered BLJ chains)",
+      "start_constraints": "Normal landing speeds on/near Slot 68",
+      "runs": 4954200,
+      "frames": 83621214,
+      "upwarp_hits": 0,
+      "metrics": {
+        "peak_abs_speed": 2717.95,
+        "peak_rising_speed": 1812.53,
+        "runaways_gt_20k": 0,
+        "unusable_starts": 930101
+      }
+    },
+    {
+      "id": "CAMP-1B-SLOT69",
+      "name": "Lower Elevator (Slot 69) Normal-Landing BLJ Assault",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [1],
+      "target_scope": "Slot 69 bhvTTCElevator (Fast clock, 100% pause-buffered BLJ chains)",
+      "start_constraints": "Normal landing speeds on/near Slot 69",
+      "runs": 5079800,
+      "frames": 82192904,
+      "upwarp_hits": 0,
+      "metrics": {
+        "peak_abs_speed": 4544.47,
+        "peak_rising_speed": 718.60,
+        "runaways_gt_20k": 0,
+        "unusable_starts": 953735
+      }
+    },
+    {
+      "id": "CAMP-1C-SLOT71-116",
+      "name": "Pit Block (Slot 71) & Top Thwomp (Slot 116) Normal-Landing BLJ Assault",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [1, 3],
+      "target_scope": "Slot 71 bhvTTCPitBlock (Fast clock: 10,070,400 runs / 58,033,595 frames) and Slot 116 bhvThwomp (Stopped clock: 4,135,600 runs / 62,954,950 frames)",
+      "start_constraints": "Normal landing speeds on/near Slots 71 and 116",
+      "runs": 14206000,
+      "frames": 120988545,
+      "upwarp_hits": 0,
+      "metrics": {
+        "slot71_peak_abs_speed": 321.26,
+        "slot71_peak_rising_speed": 215.31,
+        "slot116_peak_abs_speed": 1740.53,
+        "slot116_peak_rising_speed": 1739.51,
+        "runaways_gt_20k": 0
+      }
+    },
+    {
+      "id": "CAMP-1D-CLUSTER",
+      "name": "10-Slot Rising/Rotating Platform Cluster BLJ Assault",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [0, 1],
+      "target_scope": "Slots 68, 69, 71, 116, 41, 42, 1, 2, 4, 5 across Slow (4,381,000 runs / 63,024,174 frames) and Fast (4,640,400 runs / 62,631,663 frames)",
+      "start_constraints": "Normal landing speeds across 450u neighborhoods",
+      "runs": 9021400,
+      "frames": 125655837,
+      "upwarp_hits": 0,
+      "metrics": {
+        "fast_peak_abs_speed": 4916.04,
+        "fast_peak_rising_speed": 2287.96,
+        "slow_peak_abs_speed": 2511.78,
+        "slow_peak_rising_speed": 1683.46,
+        "runaways_gt_20k": 0
+      }
+    },
+    {
+      "id": "CAMP-1E-GEO-REPLAY",
+      "name": "Direct Full-ROM Replay of All 17 Natural-Landing Candidate Objects",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "All 17 dynamic objects that showed natural-landing BLJ chains in geometric pre-screens",
+      "start_constraints": "Normal landing speed (|F0| <= 32)",
+      "runs": 23328,
+      "frames": 700000,
+      "frames_approximate": true,
+      "upwarp_hits": 0,
+      "metrics": {
+        "peak_abs_speed": 985.52,
+        "max_1f_dy": 206.16,
+        "runaways_gt_20k": 0
+      }
+    },
+    {
+      "id": "CAMP-W2-THRESHOLD",
+      "name": "Wave 2 Placed-Speed Runaway Threshold Map",
+      "status": "completed",
+      "category": "blj_threshold_map",
+      "clocks": [0, 1],
+      "target_scope": "Slots 68, 69, 4, 42 across F0 in [-25 .. -5,000] and 64 yaws",
+      "start_constraints": "Mixed: normal landing F0 = -25 plus placed speeds F0 in [-500 .. -5,000] to locate exact runaway cliffs",
+      "runs": 86784,
+      "frames": 2100000,
+      "frames_approximate": true,
+      "upwarp_hits": 0,
+      "metrics": {
+        "normal_landing_peak_abs_speed": 3920.89,
+        "normal_landing_runaways": 0,
+        "placed_speed_runaways": 1440,
+        "placed_speed_peak_abs_speed": 7273703424.0
+      },
+      "notes": "Isolated exact runaway cliffs at F0 = -2,000 on Slot 69 and F0 = -3,000 on Slot 68."
+    },
+    {
+      "id": "CAMP-W3-BASIN",
+      "name": "Wave 3 Outward OOB Cone Basin Sniper",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [1],
+      "target_scope": "Normal landings east of Slots 68 and 69 aimed directly into outward OOB yaw cone [8192..34816]",
+      "start_constraints": "Normal landing speeds |F0| <= 32",
+      "runs": 40715,
+      "frames": 1000000,
+      "frames_approximate": true,
+      "upwarp_hits": 0,
+      "metrics": {
+        "peak_outward_speed": 1117.16,
+        "runaways_gt_20k": 0
+      },
+      "notes": "Also refined Slot 69 threshold in 100u increments: -1,900 stops dead on outer wall, -2,000 explodes to 2,948,842."
+    },
+    {
+      "id": "CAMP-2A-VOD-CLIP",
+      "name": "2013 Clip Route Assault (Bottom Spinner Slot 46, Slow & Stopped Clocks)",
+      "status": "completed",
+      "category": "vod_clip_route",
+      "clocks": [0, 3],
+      "target_scope": "Bottom yellow spinner Slot 46 across Slow (685,652 runs / 30,854,299 frames) and Stopped (688,886 runs / 30,999,870 frames)",
+      "start_constraints": "HUD-matched health = 0x0500 (< 8 wedges), coins = 4, lives = 7, stars = 60, 8 standing/diving/slide action modes",
+      "runs": 1374538,
+      "frames": 61854169,
+      "upwarp_hits": 0,
+      "metrics": {
+        "floor_null_hits": 0,
+        "slow_max_1f_dy": 233.49,
+        "slow_max_gap": 7714.14,
+        "stopped_max_1f_dy": 149.36,
+        "stopped_max_gap": 0.0
+      }
+    },
+    {
+      "id": "CAMP-2B-GAP-OOB",
+      "name": "align_with_floor Height-Gap to OOB Assault (All 4 Clocks)",
+      "status": "completed",
+      "category": "height_gap_oob",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "Known align_with_floor split zones (spawn_clock2_gap_4976, standing_clock0_gap_8647, top_thwomp_edge) and outer walls",
+      "start_constraints": "Controller-only inputs targeting gap >= 500 followed by next-frame floor == NULL",
+      "runs": 975367,
+      "frames": 29261010,
+      "upwarp_hits": 0,
+      "metrics": {
+        "gap_ge_500_hits": 7,
+        "combo_gap_then_null_hits": 0,
+        "max_gap_clk0": 907.0,
+        "max_gap_clk1": 4597.60,
+        "max_gap_clk2": 4548.25,
+        "max_gap_clk3": 0.0,
+        "max_1f_dy": 225.04
+      }
+    },
+    {
+      "id": "CAMP-W2A-SIGNFLIP",
+      "name": "Positive-Speed Sign-Flip Assault (-F -> +F -> ACT_JUMP)",
+      "status": "completed",
+      "category": "positive_speed_signflip",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "12 TTC wall and SURFACE_VERY_SLIPPERY spindle spots",
+      "start_constraints": "Placed negative BLJ speeds F0 in {-2,718, -4,544, -15,000} attempting wall bonk / slide conversion into vel[1] > +100",
+      "runs": 1062604,
+      "frames": 20911881,
+      "upwarp_hits": 0,
+      "metrics": {
+        "best_positive_fv": 18357.625,
+        "runs_positive_fv_gt_100": 1536,
+        "runs_vel_y_gt_100": 0,
+        "best_vel_y": 95.0,
+        "max_1f_dy_normal_ledge_hop": 304.76
+      }
+    },
+    {
+      "id": "CAMP-W2B-PUSHBLOCKS",
+      "name": "OOB-Penetrating Push Blocks & z = 2218 Boundary Assault",
+      "status": "completed",
+      "category": "height_gap_oob",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "All OOB-penetrating macro_ttc_push_block instances (extending 237u past |z| = 2254) plus z = 2218.3 bottom edge",
+      "start_constraints": "Controller-only sequences around retracting push blocks across all 4 clocks",
+      "runs": 956113,
+      "frames": 28522427,
+      "upwarp_hits": 0,
+      "metrics": {
+        "live_floor_null_hits": 2971172,
+        "gap_ge_500_hits": 17,
+        "combo_gap_then_null_hits": 0,
+        "max_gap": 2092.42,
+        "max_1f_dy": 233.33
+      }
+    },
+    {
+      "id": "CAMP-LIVE-CRACK1",
+      "name": "Deep Frontier Search — Open Crack #1 (All-58-Object Census + Rising-Platform BLJ)",
+      "status": "in_progress",
+      "category": "rising_platform_blj",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "Stage 1 census across all 58 dynamic TTC objects (clocks 0..3) followed by deep normal-landing outward BLJ chaining",
+      "start_constraints": "Stage 1 placed-speed census (144,672 runs / 1,243,532 frames) + Stage 2 normal-landing chains",
+      "runs": 5630224,
+      "frames": 148536872,
+      "upwarp_hits": 0,
+      "metrics": {
+        "stage1_census_runs": 144672,
+        "stage1_census_frames": 1243532,
+        "stage1_runaway_objects_found": 2,
+        "stage1_runaway_slots": [
+          { "clock": 1, "slot": 69, "min_f0": -2000.0, "max_spd": 258887.5 },
+          { "clock": 1, "slot": 68, "min_f0": -3000.0, "max_spd": 574351872.0 }
+        ],
+        "stage2_best_speed": 5091.5,
+        "stage2_runaways_gt_20k": 0,
+        "stage2_max_1f_dy_crouch_slide": 300.19
+      },
+      "notes": "Live checkpoint #003 snapshot. Single dy = 300.19 event was an ordinary ACT_CROUCH_SLIDE (0x04808459) quarter-step onto a higher floor at fv = -984.38, not a runaway or upwarp."
+    },
+    {
+      "id": "CAMP-LIVE-CRACK2",
+      "name": "Deep Frontier Search — Open Crack #2 (align_with_floor Gap + OOB Push Blocks)",
+      "status": "in_progress",
+      "category": "height_gap_oob",
+      "clocks": [0, 1, 2, 3],
+      "target_scope": "Targeted gap >= 250 branch fanout around OOB push blocks and near-OOB moving ceilings",
+      "start_constraints": "Controller-only sequences with 32-way branch fanout whenever gap >= 250",
+      "runs": 3314644,
+      "frames": 119073535,
+      "upwarp_hits": 0,
+      "metrics": {
+        "live_floor_null_hits": 2929085,
+        "gaps_ge_250": 1015,
+        "branch_fanouts": 32480,
+        "max_gap": 6629.5,
+        "max_near_oob_gap": 6629.5,
+        "max_1f_dy": 306.6,
+        "combo_gap_then_null_hits": 0
+      },
+      "notes": "Live checkpoint #003 snapshot; campaign still running."
+    }
+  ]
+}

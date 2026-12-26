@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "summary": {
+    "all_58_dynamic_object_census": {
+      "clocks_tested": [0, 1, 2, 3],
+      "runs": 144672,
+      "frames": 1243532,
+      "runaway_objects_found_in_census": 2,
+      "notes": "Across all 58 dynamic TTC objects and all 4 clocks, only Slot 69 (Lower Elevator, Fast clock, F0 = -2,000) and Slot 68 (Upper Elevator, Fast clock, F0 = -3,000) entered runaway in the automated census; separately, Top Thwomp (Slot 116, Stopped clock) enters runaway + wraparound upwarp at placed F0 = -4,000."
+    },
+    "normal_landing_peaks": {
+      "inward_facing_peak_abs_speed": 5091.5,
+      "outward_oob_cone_peak_abs_speed": 1117.16,
+      "outward_cone_yaw_range_s16": [8192, 34816],
+      "geometric_gap_explanation": "Facing inward, Mario has shaft room to build |F| up to 5,091.5 (above Slot 69's -2,000 threshold), but faces away from OOB. Facing outward toward the X = -2254 OOB edge, the ~300u platform width caps normal-landing buildup at 1,117.2 before hitting the outer octagon wall."
+    }
+  },
+  "exact_threshold_cliffs": [
+    {
+      "object_slot": 69,
+      "name": "Lower Elevator",
+      "behavior": "bhvTTCElevator",
+      "clock_setting": 1,
+      "start_pos": [-1524.0, -1434.0, 1129.0],
+      "yaw_s16": 14336,
+      "step_sweep_100u": [
+        { "f0": -1500.0, "max_abs_speed": 1500.0, "runaway": false, "outcome": "stopped_by_outer_wall" },
+        { "f0": -1600.0, "max_abs_speed": 1600.0, "runaway": false, "outcome": "stopped_by_outer_wall" },
+        { "f0": -1700.0, "max_abs_speed": 1700.0, "runaway": false, "outcome": "stopped_by_outer_wall" },
+        { "f0": -1800.0, "max_abs_speed": 1800.0, "runaway": false, "outcome": "stopped_by_outer_wall" },
+        { "f0": -1900.0, "max_abs_speed": 1900.0, "runaway": false, "outcome": "stopped_by_outer_wall" },
+        { "f0": -2000.0, "max_abs_speed": 2948842.0, "jumps": 19, "runaway": true, "outcome": "oob_backstop_lock_and_runaway" }
+      ],
+      "coarse_sweep": [
+        { "f0": -25.0, "best_yaw_s16": 3072, "max_abs_speed": 3920.89, "jumps": 14, "passed_20k": false, "passed_460k": false },
+        { "f0": -500.0, "best_yaw_s16": 2048, "max_abs_speed": 3757.07, "jumps": 6, "passed_20k": false, "passed_460k": false },
+        { "f0": -1000.0, "best_yaw_s16": 4096, "max_abs_speed": 3360.31, "jumps": 4, "passed_20k": false, "passed_460k": false },
+        { "f0": -1500.0, "best_yaw_s16": 2048, "max_abs_speed": 3369.12, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -2000.0, "best_yaw_s16": 14336, "max_abs_speed": 2948842.0, "jumps": 19, "passed_20k": true, "passed_460k": true },
+        { "f0": -3000.0, "best_yaw_s16": 8192, "max_abs_speed": 4426733.5, "jumps": 19, "passed_20k": true, "passed_460k": true },
+        { "f0": -4000.0, "best_yaw_s16": 6144, "max_abs_speed": 5904627.0, "jumps": 19, "passed_20k": true, "passed_460k": true },
+        { "f0": -5000.0, "best_yaw_s16": 6144, "max_abs_speed": 7382517.5, "jumps": 19, "passed_20k": true, "passed_460k": true }
+      ],
+      "mechanism": "At F0 = -2,000, quarter-step 1 lands at X = -2024 (missing the X = -2080 wall by 6u) and quarter-step 2 crosses X = -2524 < -2254 (OOB floor == NULL backstop), locking Mario in place for 19 consecutive BLJ multiplications."
+    },
+    {
+      "object_slot": 68,
+      "name": "Upper Elevator",
+      "behavior": "bhvTTCElevator",
+      "clock_setting": 1,
+      "start_pos": [-1179.0, 465.0, 1413.0],
+      "yaw_s16": 14336,
+      "coarse_sweep": [
+        { "f0": -25.0, "best_yaw_s16": 19456, "max_abs_speed": 785.1, "jumps": 9, "passed_20k": false, "passed_460k": false },
+        { "f0": -500.0, "best_yaw_s16": 63488, "max_abs_speed": 1672.81, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -1000.0, "best_yaw_s16": 63488, "max_abs_speed": 3355.02, "jumps": 4, "passed_20k": false, "passed_460k": false },
+        { "f0": -1500.0, "best_yaw_s16": 63488, "max_abs_speed": 3369.12, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -2000.0, "best_yaw_s16": 6144, "max_abs_speed": 4490.6, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -3000.0, "best_yaw_s16": 14336, "max_abs_speed": 4361484800.0, "jumps": 35, "passed_20k": true, "passed_460k": true },
+        { "f0": -4000.0, "best_yaw_s16": 10240, "max_abs_speed": 5817596416.0, "jumps": 35, "passed_20k": true, "passed_460k": true },
+        { "f0": -5000.0, "best_yaw_s16": 8192, "max_abs_speed": 7273703424.0, "jumps": 35, "passed_20k": true, "passed_460k": true }
+      ]
+    },
+    {
+      "object_slot": 116,
+      "name": "Top Thwomp",
+      "behavior": "bhvThwomp",
+      "clock_setting": 3,
+      "start_pos": [1919.0, 6191.0, 1919.0],
+      "placed_runaway_f0": -4000.0,
+      "max_abs_speed": 1751239.0,
+      "frames_to_peak": 29,
+      "live_wraparound_upwarp": true,
+      "normal_landing_peak_abs_speed": 1740.53
+    },
+    {
+      "object_slot": 42,
+      "name": "Cog (Slow Clock Control)",
+      "behavior": "bhvTTCCog",
+      "clock_setting": 0,
+      "start_pos": [1584.0, -2660.9, 1200.0],
+      "coarse_sweep": [
+        { "f0": -25.0, "best_yaw_s16": 19456, "max_abs_speed": 327.75, "jumps": 7, "passed_20k": false, "passed_460k": false },
+        { "f0": -500.0, "best_yaw_s16": 14336, "max_abs_speed": 5617.84, "jumps": 7, "passed_20k": false, "passed_460k": false },
+        { "f0": -1000.0, "best_yaw_s16": 8192, "max_abs_speed": 7534.12, "jumps": 5, "passed_20k": false, "passed_460k": false },
+        { "f0": -1500.0, "best_yaw_s16": 10240, "max_abs_speed": 7557.91, "jumps": 4, "passed_20k": false, "passed_460k": false },
+        { "f0": -2000.0, "best_yaw_s16": 8192, "max_abs_speed": 4490.6, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -3000.0, "best_yaw_s16": 20480, "max_abs_speed": 6740.6, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -4000.0, "best_yaw_s16": 20480, "max_abs_speed": 8990.6, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -5000.0, "best_yaw_s16": 8192, "max_abs_speed": 7497.65, "jumps": 1, "passed_20k": false, "passed_460k": false }
+      ]
+    },
+    {
+      "object_slot": 4,
+      "name": "Rotating Cube (Fast Clock Control)",
+      "behavior": "bhvTTCRotatingSolid",
+      "clock_setting": 1,
+      "coarse_sweep": [
+        { "f0": -25.0, "best_yaw_s16": 1024, "max_abs_speed": 235.93, "jumps": 6, "passed_20k": false, "passed_460k": false },
+        { "f0": -500.0, "best_yaw_s16": 43008, "max_abs_speed": 1667.53, "jumps": 3, "passed_20k": false, "passed_460k": false },
+        { "f0": -1000.0, "best_yaw_s16": 43008, "max_abs_speed": 2240.6, "jumps": 2, "passed_20k": false, "passed_460k": false },
+        { "f0": -1500.0, "best_yaw_s16": 0, "max_abs_speed": 2247.65, "jumps": 1, "passed_20k": false, "passed_460k": false },
+        { "f0": -2000.0, "best_yaw_s16": 0, "max_abs_speed": 2997.65, "jumps": 1, "passed_20k": false, "passed_460k": false },
+        { "f0": -3000.0, "best_yaw_s16": 12288, "max_abs_speed": 4497.65, "jumps": 2, "passed_20k": false, "passed_460k": false },
+        { "f0": -4000.0, "best_yaw_s16": 8192, "max_abs_speed": 5997.65, "jumps": 2, "passed_20k": false, "passed_460k": false },
+        { "f0": -5000.0, "best_yaw_s16": 6144, "max_abs_speed": 7497.65, "jumps": 2, "passed_20k": false, "passed_460k": false }
+      ]
+    }
+  ]
+}

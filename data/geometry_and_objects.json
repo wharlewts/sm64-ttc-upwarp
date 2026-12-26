@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "static_collision_mesh": {
+    "total_static_triangles": 1150,
+    "surface_pool_cap": 2300,
+    "static_pool_utilization_pct": 50.0,
+    "breakdown_by_type": {
+      "SURFACE_DEFAULT": 208,
+      "SURFACE_NOT_SLIPPERY": 472,
+      "SURFACE_NO_CAM_COLLISION": 414,
+      "SURFACE_VERY_SLIPPERY": 48,
+      "SURFACE_CAMERA_FREE_ROAM": 6,
+      "SURFACE_DEATH_PLANE": 2
+    },
+    "num_static_floor_triangles": 233,
+    "partition_floor_nodes": 840,
+    "max_dynamic_triangles_within_r2000": 376,
+    "max_total_triangles_within_r2000": 1526,
+    "very_slippery_floors": {
+      "count": 12,
+      "locations": [
+        "central clock spindle (y in [-2405, -2283])",
+        "top cone (y in [6093, 6216])"
+      ],
+      "approx_normal_y": 0.65
+    }
+  },
+  "death_plane_coverage": {
+    "plane_y": -8191,
+    "min_valid_mario_y": -8269,
+    "s16_exact_support_box": {
+      "x_range": [-2252, 2253],
+      "z_range": [-2252, 2253],
+      "side_length": 4506,
+      "verified_s16_points": 20304036,
+      "holes_found": 0
+    },
+    "continuous_f32_truncation_box": {
+      "x_open_range": [-2253.0, 2254.0],
+      "z_open_range": [-2253.0, 2254.0],
+      "y_closed_range": [-8269.0, 32767.0]
+    },
+    "triangles": [
+      {
+        "name": "T0",
+        "v1": [2253, -8191, -2252],
+        "v2": [-2252, -8191, 2253],
+        "v3": [2253, -8191, 2253],
+        "cell_x_range": [5, 10],
+        "cell_z_range": [5, 10]
+      },
+      {
+        "name": "T1",
+        "v1": [2253, -8191, -2252],
+        "v2": [-2252, -8191, -2252],
+        "v3": [-2252, -8191, 2253],
+        "cell_x_range": [5, 10],
+        "cell_z_range": [5, 10]
+      }
+    ],
+    "max_s32_cross_product_all_floors": 94095935,
+    "s32_max": 2147483647
+  },
+  "bottom_zone_wall_enclosure": {
+    "y_range": [-5200, -2800],
+    "y_step": 100,
+    "theta_step_deg": 5,
+    "total_outward_rays": 1800,
+    "wall_check_radius": 50.0,
+    "escaped_past_r2380": 0,
+    "inward_stepped_nw_wall_note": "Between y = -4822 and y = -1453, the NW shaft face steps inward to plane_d = -1790.4 and -1624.2 rather than the nominal r = 2080 outer octagon."
+  },
+  "dynamic_collision_objects": {
+    "total_dynamic_instances": 58,
+    "distinct_models": 12,
+    "penetrating_outer_octagon_wall_count": 27,
+    "crossing_death_plane_oob_count": 9,
+    "oob_penetrating_push_blocks": [
+      { "id": 17, "preset": "macro_ttc_push_block", "pos": [174, 1248, 2040], "yaw_deg": 180, "world_x": [-223.0, 317.0], "world_y": [1147, 1350], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 21, "preset": "macro_ttc_push_block", "pos": [-517, 3175, 2040], "yaw_deg": 180, "world_x": [-914.0, -374.0], "world_y": [3074, 3277], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 22, "preset": "macro_ttc_push_block", "pos": [-170, 1248, 2040], "yaw_deg": 180, "world_x": [-567.0, -27.0], "world_y": [1147, 1350], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 23, "preset": "macro_ttc_push_block", "pos": [-515, 1248, 2040], "yaw_deg": 180, "world_x": [-912.0, -372.0], "world_y": [1147, 1350], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 24, "preset": "macro_ttc_push_block", "pos": [-175, -1351, -2039], "yaw_deg": 0, "world_x": [-318.0, 222.0], "world_y": [-1452, -1249], "world_z": [-2489.0, -2029.0], "max_octagon_radius": 2489.0, "oob_penetration_units": 237.0 },
+      { "id": 25, "preset": "macro_ttc_push_block", "pos": [-515, -2590, 2040], "yaw_deg": 180, "world_x": [-912.0, -372.0], "world_y": [-2691, -2488], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 26, "preset": "macro_ttc_push_block", "pos": [518, 3175, 2040], "yaw_deg": 180, "world_x": [121.0, 661.0], "world_y": [3074, 3277], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 27, "preset": "macro_ttc_push_block", "pos": [-171, 3175, 2040], "yaw_deg": 180, "world_x": [-568.0, -28.0], "world_y": [3074, 3277], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 },
+      { "id": 28, "preset": "macro_ttc_push_block", "pos": [174, 3175, 2040], "yaw_deg": 180, "world_x": [-223.0, 317.0], "world_y": [3074, 3277], "world_z": [2030.0, 2490.0], "max_octagon_radius": 2490.0, "oob_penetration_units": 237.0 }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wharlewts/sm64-ttc-upwarp/schemas/claim.schema.json",
+  "title": "SM64 TTC Upwarp Claims Ledger",
+  "description": "Schema for data/claims_ledger.json recording every proved, refuted, searched, and open claim plus explicit retractions.",
+  "type": "object",
+  "required": ["schema_version", "updated_utc", "claims", "retractions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated_utc": { "type": "string", "format": "date" },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "statement", "status", "scope", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_-]+$" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "hardware_sufficiency",
+              "memory_safety",
+              "threads_and_fpu",
+              "carryover_and_objects",
+              "geometry_and_floor",
+              "actions_and_velocity",
+              "empirical_frontier",
+              "vod_compatibility"
+            ]
+          },
+          "statement": { "type": "string", "minLength": 10 },
+          "status": {
+            "type": "string",
+            "enum": ["proved", "refuted", "searched", "open"]
+          },
+          "scope": { "type": "string", "minLength": 3 },
+          "evidence": {
+            "type": "object",
+            "required": ["summary"],
+            "additionalProperties": false,
+            "properties": {
+              "summary": { "type": "string" },
+              "smt_proof_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "counterexample_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "campaign_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "data_files": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "caveats": { "type": "string" }
+        }
+      }
+    },
+    "retractions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "prior_claim", "disposition", "correction", "evidence_refs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[0-9]+$" },
+          "prior_claim": { "type": "string" },
+          "disposition": { "type": "string", "enum": ["retracted", "refuted", "corrected"] },
+          "correction": { "type": "string" },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

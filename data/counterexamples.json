@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "counterexamples": [
+    {
+      "id": "CX-HW-BIT24-FLIP",
+      "title": "Single-Bit Hardware Fault on gMarioStates[0].pos[1] (Bit 24 Flip)",
+      "mechanism": "single_bit_hardware_fault",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": true,
+      "refutes_claim": "Demonstrates hardware single-event upset sufficiency (not a software refutation).",
+      "summary": "Flipping bit 24 of gMarioStates[0].pos[1] at 0x80339E40 from 0xC5837800 (-4207.0f) to 0xC4837800 (-1051.75f) produces an exact +3,155.25 upward teleport; Mario falls onto the middle clock platform at y = -2487.0f and survives with 2 wedges of fall damage.",
+      "witness": {
+        "target_virtual_addr": "0x80339E40",
+        "target_physical_addr": "0x00339E40",
+        "vr4300_dcache_line": 484,
+        "clock_setting": 3,
+        "bit_flipped": 24,
+        "before_pos_hex": ["0x444C0000", "0xC5837800", "0x44E10000"],
+        "before_pos_float": [816.0, -4207.0, 1800.0],
+        "after_pos_hex": ["0x444C0000", "0xC4837800", "0x44E10000"],
+        "after_pos_float": [816.0, -1051.75, 1800.0],
+        "delta_y": 3155.25,
+        "landing_pos_hex": ["0x444C0000", "0xC51B7000", "0x44E10000"],
+        "landing_pos_float": [816.0, -2487.0, 1800.0],
+        "landing_action": "ACT_FREEFALL_LAND_STOP",
+        "landing_action_hex": "0x0C000232",
+        "prev_action_hex": "0x04000471",
+        "landing_health_hex": "0x0680",
+        "fall_damage_wedges": 2,
+        "floor_null_fallback_hits": 0
+      }
+    },
+    {
+      "id": "CX-ALIGN-FLOOR-SPAWN-4976",
+      "title": "align_with_floor Height Desync From TTC Spawn (|G_y - P_y| = 4,976)",
+      "mechanism": "align_with_floor_desync",
+      "controller_only_from_power_on": true,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "CLM-UNCONDITIONAL-GFX-SYNC",
+      "summary": "Under a low moving ceiling, perform_ground_step copies m->pos into header.gfx.pos before returning; act_crawling / common_slide_action then runs align_with_floor(m) setting m->pos[1] = m->floorHeight without updating header.gfx.pos[1], creating a 4,976-unit split reachable from TTC spawn on Random clock.",
+      "witness": {
+        "clock_setting": 2,
+        "start_origin": "TTC level spawn",
+        "gap_gy_minus_py": 4976.0,
+        "nearby_reproduced_clk1": {
+          "clock_setting": 1,
+          "pos": [-1102.930908203125, -8191.0, 788.2516479492188],
+          "gfx_pos_y": -3593.39990234375,
+          "gap": 4597.60009765625,
+          "action_hex": "0x0C008220",
+          "dist_to_oob": 1151.069091796875
+        }
+      },
+      "why_not_full_ttc_upwarp": "Occurs deep inside [-2252, +2253]^2 where SURFACE_DEATH_PLANE guarantees find_floor != NULL; header.gfx.pos resyncs on the next frame without firing 0x802538BC."
+    },
+    {
+      "id": "CX-ALIGN-FLOOR-SPINNER-7714",
+      "title": "align_with_floor Height Desync From Bottom Spinner Slot 46 (|G_y - P_y| = 7,714.14)",
+      "mechanism": "align_with_floor_desync",
+      "controller_only_from_power_on": true,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "CLM-UNCONDITIONAL-GFX-SYNC",
+      "summary": "On Slow clock starting near bottom yellow spinner Slot 46 (axle), freefall/slide interaction leaves header.gfx.pos[1] = 0.0 while m->pos[1] = -7714.1416015625 at z = 2218.33 (only 35.7 units inside the z = +2254 OOB boundary).",
+      "witness": {
+        "clock_setting": 0,
+        "phase_frames": 105,
+        "frame_t": 40,
+        "pos": [1706.458251953125, -7714.1416015625, 2218.32958984375],
+        "gfx_pos_y": 0.0,
+        "gap_gy_minus_py": 7714.1416015625,
+        "action": "ACT_BACKWARD_AIR_KB",
+        "action_hex": "0x010208B0",
+        "floor_ptr": "0x8015FF10"
+      },
+      "why_not_full_ttc_upwarp": "Still 35.7 units inside the z = +2254 static death-plane edge, so find_floor returns non-NULL (0x8015FF10) and 0x802538BC does not fire."
+    },
+    {
+      "id": "CX-ALIGN-FLOOR-STANDING-8647",
+      "title": "align_with_floor Maximum Observed Height Desync From Standing Start (|G_y - P_y| = 8,647)",
+      "mechanism": "align_with_floor_desync",
+      "controller_only_from_power_on": true,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "CLM-UNCONDITIONAL-GFX-SYNC",
+      "summary": "From a standing start on Slow clock, align_with_floor produces an 8,647-unit vertical separation between header.gfx.pos[1] and m->pos[1] using controller inputs only.",
+      "witness": {
+        "clock_setting": 0,
+        "start_state": "standing start in LEVEL_TTC",
+        "gap_gy_minus_py": 8647.0
+      },
+      "why_not_full_ttc_upwarp": "Remains inside the static death-plane box [-2252, +2253]^2; no consecutive-frame floor == NULL transition occurred."
+    },
+    {
+      "id": "CX-BLJ-SLOT69-RUNAWAY",
+      "title": "Lower Elevator (Slot 69) Outward OOB BLJ Runaway Cliff (F0 = -2,000 -> |F| = 2,948,842)",
+      "mechanism": "rising_platform_blj_runaway",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "Shows rising-platform OOB backstop BLJ runaway exists in unmodified SM64 (JP) from placed speed.",
+      "summary": "On Fast clock Lower Elevator (Slot 69) facing West OOB (yaw = 14336), F0 = -1,900 hits the outer wall at X = -2080 and stops dead, whereas F0 = -2,000 lands quarter-step 1 at X = -2024 and crosses X = -2524 < -2254 on quarter-step 2, locking onto the OOB backstop and exploding to |F| = 2,948,842.0 in 19 jumps.",
+      "witness": {
+        "clock_setting": 1,
+        "object_slot": 69,
+        "behavior": "bhvTTCElevator",
+        "start_pos": [-1524.0, -1434.0, 1129.0],
+        "yaw_s16": 14336,
+        "stop_threshold_f0": -1900.0,
+        "runaway_threshold_f0": -2000.0,
+        "jumps": 19,
+        "max_abs_forward_vel": 2948842.0
+      },
+      "why_not_full_ttc_upwarp": "Requires placed initial speed F0 <= -2,000 facing outward; normal-landing outward chains have peaked at |F| = 1,117.2 before hitting the outer wall."
+    },
+    {
+      "id": "CX-BLJ-SLOT68-RUNAWAY",
+      "title": "Upper Elevator (Slot 68) Outward OOB BLJ Runaway Cliff (F0 = -3,000 -> |F| = 4.36B)",
+      "mechanism": "rising_platform_blj_runaway",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "Shows unbounded BLJ velocity growth on Slot 68 from placed outward speed.",
+      "summary": "On Fast clock Upper Elevator (Slot 68) facing West OOB (yaw = 14336), F0 = -2,000 stops at |F| = 4,490.6, while F0 = -3,000 locks on OOB and explodes to |F| = 4,361,484,800.0 in 35 jumps (and 7.27B from F0 = -5,000).",
+      "witness": {
+        "clock_setting": 1,
+        "object_slot": 68,
+        "behavior": "bhvTTCElevator",
+        "start_pos": [-1179.0, 465.0, 1413.0],
+        "yaw_s16": 14336,
+        "stop_threshold_f0": -2000.0,
+        "runaway_threshold_f0": -3000.0,
+        "jumps": 35,
+        "max_abs_forward_vel": 4361484800.0
+      },
+      "why_not_full_ttc_upwarp": "Requires placed initial speed F0 <= -3,000 facing outward; normal-landing outward chains peaked at |F| = 1,117.2."
+    },
+    {
+      "id": "CX-BLJ-THWOMP-UPWARP",
+      "title": "Top Thwomp (Slot 116) Placed-Speed BLJ Runaway & Live (s16) Wraparound Upwarp",
+      "mechanism": "rising_platform_blj_runaway",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": true,
+      "refutes_claim": "Confirms V2 (26-BLJ s16 wraparound upwarp) executes live in the real ROM from placed speed.",
+      "summary": "Starting on rising Thwomp (Slot 116) with placed speed F0 = -4,000 reaches |F| = 1,751,239 in 29 frames and executes a genuine (s16) coordinate wraparound upwarp in unmodified SM64 (JP).",
+      "witness": {
+        "clock_setting": 3,
+        "object_slot": 116,
+        "behavior": "bhvThwomp",
+        "object_pos": [1919.0, 6191.0, 1919.0],
+        "placed_f0": -4000.0,
+        "frames_to_peak": 29,
+        "max_abs_forward_vel": 1751239.0
+      },
+      "why_not_full_ttc_upwarp": "Requires placed speed F0 = -4,000; 4.14M normal-landing runs on Slot 116 peaked at |F| = 1,740.53 with 0 runaways."
+    },
+    {
+      "id": "CX-DIVE-BONK-SIGNFLIP",
+      "title": "ACT_DIVE Wall-Bonk Negative-to-Positive Speed Sign-Flip (-15,000 -> +18,357.62)",
+      "mechanism": "dive_wall_bonk_signflip",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "Demonstrates negative BLJ forwardVel can flip positive on wall bonk, while proving ACT_BACKWARD_AIR_KB traps it before any jump.",
+      "summary": "Hitting a wall in ACT_DIVE with F0 = -15,000 calls mario_bonk_reflection(m, TRUE) and flips forwardVel to +14,999.15 (peaking at +18,357.62 across 1,536 runs), but transitions into ACT_BACKWARD_AIR_KB which clamps speed before any jump can read forwardVel.",
+      "witness": {
+        "clock_setting": 1,
+        "initial_action": "ACT_DIVE",
+        "initial_f0": -15000.0,
+        "yaw_s16": 60619,
+        "post_bonk_pos": [1780.5604248046875, -1214.5467529296875, -1388.09228515625],
+        "post_bonk_forward_vel": 14999.1494140625,
+        "peak_observed_positive_fv": 18357.625,
+        "post_bonk_action": "ACT_BACKWARD_AIR_KB",
+        "post_bonk_action_hex": "0x010208B0",
+        "max_vel_y_achieved": 95.0,
+        "runs_with_vel_y_gt_100": 0
+      },
+      "why_not_full_ttc_upwarp": "ACT_BACKWARD_AIR_KB has wallKickTimer == 0, clamps wall hits to -16.0f, and lands into ACT_HARD_BACKWARD_GROUND_KB clamping [-32, +32], preventing set_mario_y_vel_based_on_fspeed from ever seeing positive hyperspeed."
+    },
+    {
+      "id": "CX-JP-PLATFORM-CARRYOVER",
+      "title": "VERSION_JP gMarioPlatform Cross-Course Carryover Bug (Unreachable From Power-On)",
+      "mechanism": "jp_platform_carryover",
+      "controller_only_from_power_on": false,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "Confirms spawn_objects_from_info omits clear_mario_platform() in VERSION_JP while proving Castle Area 2 blocks reachability.",
+      "summary": "Synthetically setting gMarioPlatform (0x8032FED4) = 0x80342E58 (Slot 46 bhvTTCSpinner) prior to TTC load survives CLEAR_LEVEL, Act Select, and init_mario, displacing Mario by (+14.437, -102.747, -14.437) on TTC Frame 1 before immediately clearing to NULL.",
+      "witness": {
+        "gMarioPlatform_addr": "0x8032FED4",
+        "injected_ptr": "0x80342E58",
+        "injected_slot": 46,
+        "control_frame1_pos": [1415.60986328125, -3822.0, -546.56201171875],
+        "displaced_frame1_pos": [1430.046875, -3924.74658203125, -560.9990234375],
+        "frame1_delta": [14.43701171875, -102.74658203125, -14.43701171875],
+        "castle_area2_static_frames_forcing_null": 74
+      },
+      "why_not_full_ttc_upwarp": "Unreachable from power-on: the only playable entry into LEVEL_TTC is Castle Area 2's static painting floor (Y = 2611, Z in [7263, 7641], 2,501 units from nearest surface object), where initiate_painting_warp runs 74 consecutive frames of update_mario_platform() forcing gMarioPlatform = NULL."
+    },
+    {
+      "id": "CX-SUBFRAME-FLOORHEIGHT-STALE",
+      "title": "Sub-Frame m->floorHeight Staleness Inside execute_mario_action (F1 & F2)",
+      "mechanism": "subframe_floor_height_staleness",
+      "controller_only_from_power_on": true,
+      "produces_ttc_upwarp": false,
+      "refutes_claim": "CLM-SUBFRAME-FLOORHEIGHT-FRESHNESS",
+      "summary": "Inside execute_mario_action's while(inLoop), both act_ledge_grab -> let_go_of_ledge -> ACT_SOFT_BONK (F1) and act_grabbed -> ACT_THROWN_BACKWARD (F2) modify m->pos[1] without recomputing m->floorHeight, leaving floorHeight - pos[1] > +78.0f mid-frame.",
+      "witness": {
+        "smt_witness_files": [
+          "proofs/smt2/F1_let_go_of_ledge_refutes_t1_06_subframe.smt2",
+          "proofs/smt2/F2_act_grabbed_refutes_t1_06_subframe.smt2"
+        ],
+        "repaired_net_frame_bound_file": "proofs/smt2/F3_frame_start_floor_height_closes_t1_05_net_upwarp.smt2",
+        "f1_midframe_gap": 100.0,
+        "max_net_1f_snap": 79.0
+      },
+      "why_not_full_ttc_upwarp": "No return-TRUE action raises m->floorHeight mid-frame, so even if floor == NULL triggered on the next step, net 1-frame upward snap from frame-start pos[1] cannot exceed +79.0f."
+    }
+  ]
+}

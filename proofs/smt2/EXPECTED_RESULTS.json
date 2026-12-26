@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "smtlib_standard": "SMT-LIB 2.6",
+  "reference_solver": "Bitwuzla 0.11.1 (exact IEEE-754 binary32 RNE + VR4300i FCSR.FS=1 flush-to-zero)",
+  "total_proofs": 23,
+  "proofs": [
+    {
+      "id": "F1_let_go_of_ledge_refutes_t1_06_subframe",
+      "file": "F1_let_go_of_ledge_refutes_t1_06_subframe.smt2",
+      "group": "floor_height_freshness",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 0.0207,
+      "description": "Sub-frame counterexample: act_ledge_grab -> let_go_of_ledge -> ACT_SOFT_BONK leaves m->floorHeight - m->pos[1] = +100.0f > +78.0f inside execute_mario_action's while(inLoop)."
+    },
+    {
+      "id": "F2_act_grabbed_refutes_t1_06_subframe",
+      "file": "F2_act_grabbed_refutes_t1_06_subframe.smt2",
+      "group": "floor_height_freshness",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 0.0249,
+      "description": "Sub-frame counterexample: act_grabbed -> ACT_THROWN_BACKWARD copies header.gfx.pos into m->pos, leaving m->floorHeight - m->pos[1] > +78.0f mid-frame."
+    },
+    {
+      "id": "F3_frame_start_floor_height_closes_t1_05_net_upwarp",
+      "file": "F3_frame_start_floor_height_closes_t1_05_net_upwarp.smt2",
+      "group": "floor_height_freshness",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "sharp_lower_witness",
+      "reference_solve_seconds": 0.0863,
+      "description": "Boundary check on frame-start floorHeight <= (s16)pos_start + 78.0f with no mid-frame floorHeight raise: asserts pos_after_snap - pos_start >= +79.0f.",
+      "scope_note": "Returns sat at exact +79.0f because MIPS trunc.w.s maps pos_start = -0.99999994f to 0, allowing floorHeight = +78.0f, and binary32 RNE rounds 78.0f - (-0.99999994f) to 79.0f. Any snap strictly above +79.0f is impossible, closing net 1-frame stale-floorHeight rise far below +3155.25."
+    },
+    {
+      "id": "G1_ttc_stopped_bottom_zone_arbitrary_T_sync",
+      "file": "G1_ttc_stopped_bottom_zone_arbitrary_T_sync.smt2",
+      "group": "gfx_pos_sync_excluding_align_with_floor",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 0.0344,
+      "description": "Inductive sync check on Stopped clock in TTC bottom zone across ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL: |header.gfx.pos[1] - m->pos[1]| > 0 is unsat.",
+      "scope_note": "Models ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL only. Explicitly excludes align_with_floor, which breaks unconditional |G_y - P_y| bounds on moving clocks (see data/counterexamples.json)."
+    },
+    {
+      "id": "G2_ttc_stopped_full_level_heaveho_bound",
+      "file": "G2_ttc_stopped_full_level_heaveho_bound.smt2",
+      "group": "gfx_pos_sync_excluding_align_with_floor",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 0.484,
+      "description": "Stopped-clock full-level bound including bhvHeaveHo (y = -19): |header.gfx.pos[1] - m->pos[1]| >= 211.0f is unsat.",
+      "scope_note": "Models ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL only. Explicitly excludes align_with_floor (see data/counterexamples.json)."
+    },
+    {
+      "id": "G3a_ttc_moving_20f_gp_spinner_bound",
+      "file": "G3a_ttc_moving_20f_gp_spinner_bound.smt2",
+      "group": "gfx_pos_sync_excluding_align_with_floor",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 2.6796,
+      "description": "20-frame ACT_GROUND_POUND (actionArg = 1) on Fast bhvTTCSpinner (r_yz = 308.10, dtheta <= 12000): |header.gfx.pos[1] - m->pos[1]| >= 336.0f is unsat.",
+      "scope_note": "Models ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL only. Explicitly excludes align_with_floor (see data/counterexamples.json)."
+    },
+    {
+      "id": "G3b_ttc_moving_20f_gp_rotsolid_bound",
+      "file": "G3b_ttc_moving_20f_gp_rotsolid_bound.smt2",
+      "group": "gfx_pos_sync_excluding_align_with_floor",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 1.9243,
+      "description": "20-frame ACT_GROUND_POUND (actionArg = 1) on bhvTTCRotatingSolid (cube/prism): |header.gfx.pos[1] - m->pos[1]| >= 402.0f is unsat.",
+      "scope_note": "Models ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL only. Explicitly excludes align_with_floor (see data/counterexamples.json)."
+    },
+    {
+      "id": "G3c_ttc_moving_20f_gp_adversarial_2plat_ge_1000",
+      "file": "G3c_ttc_moving_20f_gp_adversarial_2plat_ge_1000.smt2",
+      "group": "gfx_pos_sync_excluding_align_with_floor",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 0.7439,
+      "description": "Adversarial 2-platform 21-frame ground-pound bound across two rotating solids plus 1 unsynced frame: |header.gfx.pos[1] - m->pos[1]| >= 1000.0f is unsat.",
+      "scope_note": "Models ACT_GROUND_POUND, ACT_GRABBED, and ACT_AIR_HIT_WALL only. Explicitly excludes align_with_floor (which produces gaps up to 8,647 in data/counterexamples.json)."
+    },
+    {
+      "id": "V1_blj_9iter_refutes_vel_ge_neg75",
+      "file": "V1_blj_9iter_refutes_vel_ge_neg75.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 0.1322,
+      "description": "9 BLJ iterations (forwardVel = -615.09f) followed by ACT_JUMP/ACT_STEEP_JUMP yield vel[1] < -75.0f, refuting unconditional vel[1] >= -75.0f."
+    },
+    {
+      "id": "V2_blj_26iter_triggers_t1_08_s16_upwarp",
+      "file": "V2_blj_26iter_triggers_t1_08_s16_upwarp.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 1.2913,
+      "description": "26 BLJ iterations plus ACT_JUMP trigger a same-frame (s16) coordinate wraparound upwarp >= +3000.0f inside perform_air_step."
+    },
+    {
+      "id": "V3_blj_negation_refutes_vel_le_pos100",
+      "file": "V3_blj_negation_refutes_vel_le_pos100.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 0.2065,
+      "description": "Negating a BLJ-induced negative vel[1] via (-vel[1] / 2.0f) exceeds +100.0f, refuting unconditional vel[1] <= +100.0f."
+    },
+    {
+      "id": "V4_inductive_non_blj_global_vel_range",
+      "file": "V4_inductive_non_blj_global_vel_range.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "counterexample_witness",
+      "reference_solve_seconds": 1.7596,
+      "description": "Global SM64 (JP) inductive check over all vel[1] writers with non-BLJ forwardVel in [-48, +110]: returns sat because non-TTC writers (e.g. cannon / squished jumps) can exit [-75.0f, +100.0f].",
+      "scope_note": "Contrasts directly with TTC-restricted V5 (unsat), proving TTC lacks the global writers that break [-75, +95]."
+    },
+    {
+      "id": "V5_inductive_non_blj_ttc_vel_range",
+      "file": "V5_inductive_non_blj_ttc_vel_range.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 0.2041,
+      "description": "TTC-wide inductive bound: under non-BLJ forwardVel in [-48, +110], all TTC vel[1] writers (including bhvHeaveHo) strictly preserve vel[1] in [-75.0f, +95.0f]."
+    },
+    {
+      "id": "V6_inductive_non_blj_ttc_bottom_zone_vel_range",
+      "file": "V6_inductive_non_blj_ttc_bottom_zone_vel_range.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "inductive_bound",
+      "reference_solve_seconds": 0.1837,
+      "description": "TTC bottom-zone (y in [-4300, -2800], no Heave-Ho) inductive bound: under non-BLJ forwardVel in [-48, +48], all reachable writers preserve vel[1] in [-75.0f, +69.0f]."
+    },
+    {
+      "id": "V7a_non_blj_ttc_air_step_sat_284",
+      "file": "V7a_non_blj_ttc_air_step_sat_284.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "sharp_lower_witness",
+      "reference_solve_seconds": 5.0782,
+      "description": "Sharp lower witness: with TTC non-BLJ vel[1] in [-75, +95], 1-frame perform_air_step can achieve dy >= +284.0f."
+    },
+    {
+      "id": "V7b_non_blj_ttc_air_step_unsat_287",
+      "file": "V7b_non_blj_ttc_air_step_unsat_287.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "sharp_upper_bound",
+      "reference_solve_seconds": 5.8595,
+      "description": "Sharp upper bound: with TTC non-BLJ vel[1] in [-75, +95], 1-frame perform_air_step cannot reach dy >= +287.0f."
+    },
+    {
+      "id": "V8a_non_blj_ttc_bottom_air_step_sat_271",
+      "file": "V8a_non_blj_ttc_bottom_air_step_sat_271.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "sharp_lower_witness",
+      "reference_solve_seconds": 5.1297,
+      "description": "Sharp lower witness: with TTC bottom-zone non-BLJ vel[1] in [-75, +69], 1-frame perform_air_step can achieve dy >= +271.0f."
+    },
+    {
+      "id": "V8b_non_blj_ttc_bottom_air_step_unsat_274",
+      "file": "V8b_non_blj_ttc_bottom_air_step_unsat_274.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "sharp_upper_bound",
+      "reference_solve_seconds": 5.5052,
+      "description": "Sharp upper bound: with TTC bottom-zone non-BLJ vel[1] in [-75, +69], 1-frame perform_air_step cannot reach dy >= +274.0f."
+    },
+    {
+      "id": "P1_death_plane_complete_coverage",
+      "file": "P1_death_plane_complete_coverage.smt2",
+      "group": "death_plane_coverage",
+      "logic": "QF_BV",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 38.5746,
+      "description": "Proves zero (s16, s16) holes exist anywhere in [-2252, +2253]^2 across both static SURFACE_DEATH_PLANE triangles (including diagonal seam and spatial partition borders)."
+    },
+    {
+      "id": "P2_death_plane_exact_support",
+      "file": "P2_death_plane_exact_support.smt2",
+      "group": "death_plane_coverage",
+      "logic": "QF_BV",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 3.4015,
+      "description": "Proves the two static SURFACE_DEATH_PLANE triangles hit if and only if (x, z) lies inside [-2252, +2253]^2."
+    },
+    {
+      "id": "P3_death_plane_no_s32_overflow",
+      "file": "P3_death_plane_no_s32_overflow.smt2",
+      "group": "death_plane_coverage",
+      "logic": "QF_BV",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 24.1769,
+      "description": "Proves zero signed 32-bit integer overflow occurs across all 6 death-plane cross-product edge checks over [-8191, +8191]^2."
+    },
+    {
+      "id": "P4_death_plane_f32_trunc_and_y",
+      "file": "P4_death_plane_f32_trunc_and_y.smt2",
+      "group": "death_plane_coverage",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 0.0352,
+      "description": "Proves every continuous f32 triple (x, y, z) in (-2253, +2254)^2 x [-8269, +32767] truncates via MIPS trunc.w.s -> (s16) into [-2252, +2253]^2 and passes the f32 floor height check."
+    },
+    {
+      "id": "P5_death_plane_y_below_minus8269_control",
+      "file": "P5_death_plane_y_below_minus8269_control.smt2",
+      "group": "death_plane_coverage",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "positive_control",
+      "reference_solve_seconds": 0.0324,
+      "description": "Positive control: relaxing y >= -8269.0f to y >= -8270.0f makes height_fails satisfiable, confirming the exact lower height boundary of P4."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "clip_reference": "DOTA_Teabag 2013 Tick Tock Clock upwarp recording (SM64 JP on retail N64 hardware)",
+  "hud_observations": {
+    "lives": 7,
+    "coins": 4,
+    "stars": 60,
+    "power_meter_visible": true,
+    "health_constraint": "health < 8 wedges (or within 45 frames of healing back to 8)",
+    "red_coins_collected": false
+  },
+  "scene_and_physics_observations": {
+    "pre_warp_location": "Bottom yellow spinner (Slot 46, bhvTTCSpinner)",
+    "pre_warp_actions": "Standing / diving on bottom spinner",
+    "shadow_drawn": true,
+    "camera_behavior": "Camera jumps beneath mesh on the immediately following frame",
+    "post_warp_landing_y": -2487.0,
+    "post_warp_landing_surface": "Middle clock hand platform",
+    "clock_speed_assessment": {
+      "fast_ruled_out": true,
+      "candidates": ["TTC_SPEED_SLOW (0)", "TTC_SPEED_STOPPED (3)"],
+      "ambiguity_note": "Post-warp hold (~25 decoded video frames) rules out Fast clock but does not uniquely separate Slow from Stopped; both were searched directly."
+    }
+  },
+  "compatibility_with_open_mechanisms": {
+    "open_crack1_rising_platform_blj": {
+      "compatible_with_2013_clip": false,
+      "reason": "Requires 15+ rapid pause-buffered BLJs on an elevator or Thwomp, incompatible with standing/diving on bottom Slot 46."
+    },
+    "open_crack2_align_with_floor_plus_oob": {
+      "compatible_with_2013_clip": false,
+      "reason": "Requires a moving low-ceiling press during crawling/sliding (max_gap = 0.00 on Stopped clock across 38.34M frames) combined with leaving (-2253, +2254)^2 on the immediately following frame so find_floor returns NULL."
+    },
+    "single_bit_hardware_fault": {
+      "compatible_with_2013_clip": true,
+      "reason": "Flipping bit 24 of gMarioStates[0].pos[1] (0xC5837800 -> 0xC4837800, dy = +3,155.25) reproduces the instantaneous upward teleport and safe landing on y = -2487.0."
+    }
+  }
+}

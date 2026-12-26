@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wharlewts/sm64-ttc-upwarp/schemas/search_campaign.schema.json",
+  "title": "SM64 TTC Upwarp Empirical Search Campaigns",
+  "description": "Schema for data/search_campaigns.json capturing bit-exact ROM search coverage and results.",
+  "type": "object",
+  "required": ["schema_version", "updated_utc", "totals", "campaigns"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated_utc": { "type": "string", "format": "date" },
+    "totals": {
+      "type": "object",
+      "required": [
+        "completed_campaigns",
+        "in_progress_campaigns",
+        "completed_runs",
+        "completed_frames",
+        "in_progress_runs",
+        "in_progress_frames",
+        "controller_only_upwarps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "completed_campaigns": { "type": "integer", "minimum": 0 },
+        "in_progress_campaigns": { "type": "integer", "minimum": 0 },
+        "completed_runs": { "type": "integer", "minimum": 0 },
+        "completed_frames": { "type": "integer", "minimum": 0 },
+        "in_progress_runs": { "type": "integer", "minimum": 0 },
+        "in_progress_frames": { "type": "integer", "minimum": 0 },
+        "controller_only_upwarps": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "campaigns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "category",
+          "clocks",
+          "target_scope",
+          "start_constraints",
+          "runs",
+          "frames",
+          "upwarp_hits",
+          "metrics"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_-]+$" },
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["completed", "in_progress"] },
+          "category": {
+            "type": "string",
+            "enum": [
+              "rising_platform_blj",
+              "blj_threshold_map",
+              "vod_clip_route",
+              "height_gap_oob",
+              "positive_speed_signflip"
+            ]
+          },
+          "clocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 0, "maximum": 3 }
+          },
+          "target_scope": { "type": "string" },
+          "start_constraints": { "type": "string" },
+          "runs": { "type": "integer", "minimum": 0 },
+          "frames": { "type": "integer", "minimum": 0 },
+          "frames_approximate": { "type": "boolean" },
+          "upwarp_hits": { "type": "integer", "minimum": 0 },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

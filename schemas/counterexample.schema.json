@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wharlewts/sm64-ttc-upwarp/schemas/counterexample.schema.json",
+  "title": "SM64 TTC Upwarp Counterexamples and Witnesses",
+  "description": "Schema for data/counterexamples.json recording reproducible witnesses on unmodified SM64 (JP).",
+  "type": "object",
+  "required": ["schema_version", "updated_utc", "counterexamples"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated_utc": { "type": "string", "format": "date" },
+    "counterexamples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "mechanism",
+          "controller_only_from_power_on",
+          "produces_ttc_upwarp",
+          "refutes_claim",
+          "summary",
+          "witness"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_-]+$" },
+          "title": { "type": "string" },
+          "mechanism": {
+            "type": "string",
+            "enum": [
+              "single_bit_hardware_fault",
+              "align_with_floor_desync",
+              "rising_platform_blj_runaway",
+              "dive_wall_bonk_signflip",
+              "jp_platform_carryover",
+              "subframe_floor_height_staleness"
+            ]
+          },
+          "controller_only_from_power_on": { "type": "boolean" },
+          "produces_ttc_upwarp": { "type": "boolean" },
+          "refutes_claim": { "type": "string" },
+          "summary": { "type": "string" },
+          "witness": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "why_not_full_ttc_upwarp": { "type": "string" }
+        }
+      }
+    }
+  }
+}

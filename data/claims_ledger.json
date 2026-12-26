@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-26",
+  "claims": [
+    {
+      "id": "CLM-HW-SUFFICIENCY",
+      "category": "hardware_sufficiency",
+      "statement": "A single bit-24 flip on gMarioStates[0].pos[1] (0x80339E40: 0xC5837800 -> 0xC4837800, dy = +3155.25) is sufficient to produce the observed TTC upwarp and land Mario alive on y = -2487.0 in unmodified SM64 (JP).",
+      "status": "proved",
+      "scope": "Unmodified SM64 (JP) in LEVEL_TTC",
+      "evidence": {
+        "summary": "Reproduced end-to-end on unmodified SM64 (JP) executing 1.397B VR4300i instructions live in LEVEL_TTC; Mario lands safely on y = -2487.0 (0xC51B7000) with 2 wedges of fall damage (health 0x0680) and zero stale D-cache discrepancies.",
+        "counterexample_ids": ["CX-HW-BIT24-FLIP"],
+        "data_files": ["data/counterexamples.json", "data/target_rom.json"]
+      }
+    },
+    {
+      "id": "CLM-MEM-PFULL-CLOSURE",
+      "category": "memory_safety",
+      "statement": "No single-hop or two-hop RAM/OOB memory corruption in LEVEL_TTC can overwrite gMarioStates[0], gMarioObject, gMarioPlatform, .main/.engine .text, any of the 5 thread stacks, or gMarioObject->header.gfx.pos[1].",
+      "status": "proved",
+      "scope": "All 37,419 stores in sm64.jp.elf and all 12 audited OOB buffers",
+      "evidence": {
+        "summary": "100% of 37,419 binary stores accounted for (0 dropped); Bitwuzla QF_BV proofs on refined disjoint regions plus exact lcm(20, 16) = 80 audio DMA alignment proof and exhaustive Object+0x24 writer audit show zero path to P_FULL in TTC.",
+        "data_files": ["data/memory_and_binary_audit.json"]
+      }
+    },
+    {
+      "id": "CLM-THREADS-FPU-RACES",
+      "category": "threads_and_fpu",
+      "statement": "No libultra thread preemption, lazy-FPU (handle_CpU / unmasked CTC1) context switch, D-cache line 484 alias/writeback race, or shared-memory audio/GFX race can corrupt gMarioStates[0].pos[1] or cause the TTC upwarp.",
+      "status": "proved",
+      "scope": "All 6 libultra threads, 399 CTC1 sites, 97 shared symbols (33 real races), and 458/458 live preemption PCs",
+      "evidence": {
+        "summary": "All 29 GPRs and 32 FPRs (Status.FR == 0) save/restore symmetrically; unmasked CTC1 cannot spuriously trap runnable threads because Cause.V/E trap immediately to panic; 458/458 live VR4300i preemption-jitter PCs showed 0 bit corruptions; all 33 real races are provably disjoint from Mario and gObjectPool.",
+        "data_files": ["data/memory_and_binary_audit.json"]
+      }
+    },
+    {
+      "id": "CLM-CARRYOVER-RECYCLING",
+      "category": "carryover_and_objects",
+      "statement": "No cross-course carryover (including VERSION_JP gMarioPlatform omission and HOLP) or dynamic object-slot recycling in LEVEL_TTC can produce an upwarp from any power-on input sequence.",
+      "status": "proved",
+      "scope": "All 60 fields of gMarioStates[0], 11 fields of gBodyStates[0], 122 live TTC objects, and 79 OBJ_LIST_SURFACE objects",
+      "evidence": {
+        "summary": "VERSION_JP gMarioPlatform carryover is real when injected synthetically, but unreachable from power-on because Castle Area 2's TTC painting warp runs 74 consecutive frames of update_mario_platform() on a static floor forcing NULL. Zero OBJ_LIST_SURFACE objects spawn dynamically in TTC after load_area(), and breakable boxes clear collision >=1 to 7 frames before slot deletion.",
+        "counterexample_ids": ["CX-JP-PLATFORM-CARRYOVER"],
+        "data_files": ["data/memory_and_binary_audit.json", "data/counterexamples.json"]
+      }
+    },
+    {
+      "id": "CLM-FLOOR-INTERIOR-COVERAGE",
+      "category": "geometry_and_floor",
+      "statement": "Static SURFACE_DEATH_PLANE guarantees find_floor != NULL for every (x, z) truncating into [-2252, +2253]^2 (continuous f32 box (-2253, +2254)^2) and every y >= -8269.0f.",
+      "status": "proved",
+      "scope": "LEVEL_TTC static collision mesh (20,304,036 s16 grid points + QF_BV/QF_BVFP)",
+      "evidence": {
+        "summary": "Exhaustively checked all 20,304,036 s16 points and proved UNSAT in SMT-LIB 2.6 (P1-P4) with positive control P5 at y >= -8270.0f. Thus 0x802538BC (floor == NULL) cannot fire anywhere inside the interior shaft above y = -8269.",
+        "smt_proof_ids": [
+          "P1_death_plane_complete_coverage",
+          "P2_death_plane_exact_support",
+          "P3_death_plane_no_s32_overflow",
+          "P4_death_plane_f32_trunc_and_y",
+          "P5_death_plane_y_below_minus8269_control"
+        ],
+        "data_files": ["data/geometry_and_objects.json", "proofs/smt2/EXPECTED_RESULTS.json"]
+      }
+    },
+    {
+      "id": "CLM-BOTTOM-WALL-ENCLOSURE",
+      "category": "geometry_and_floor",
+      "statement": "TTC bottom-zone static outer walls (y in [-5200, -2800]) enclose all 360 degrees radially against standard radius-50 wall checks.",
+      "status": "proved",
+      "scope": "1,800 outward radial rays across y in [-5200, -2800], step 100u, theta step 5 deg",
+      "evidence": {
+        "summary": "0 / 1,800 outward radial rays escaped past r = 2,380 without inward wall push. An earlier 548,042 wall-miss count was an artifact of probing behind the inward-stepped NW wall (plane_d = -1790.4 / -1624.2).",
+        "data_files": ["data/geometry_and_objects.json"]
+      }
+    },
+    {
+      "id": "CLM-NONBLJ-VEL-AIRSTEP",
+      "category": "actions_and_velocity",
+      "statement": "Without BLJ negative speed (forwardVel < -48) or floor == NULL, TTC vertical velocity stays in [-75, +95] ([-75, +69] in bottom zone) and 1-frame perform_air_step rise is strictly < +287.0f (< +274.0f in bottom zone).",
+      "status": "proved",
+      "scope": "All TTC-reachable vel[1] writers and perform_air_step in exact VR4300i binary32 arithmetic",
+      "evidence": {
+        "summary": "Proved UNSAT via V5, V6, V7b, V8b with sharp lower witnesses V7a (+284.0f) and V8a (+271.0f).",
+        "smt_proof_ids": [
+          "V5_inductive_non_blj_ttc_vel_range",
+          "V6_inductive_non_blj_ttc_bottom_zone_vel_range",
+          "V7a_non_blj_ttc_air_step_sat_284",
+          "V7b_non_blj_ttc_air_step_unsat_287",
+          "V8a_non_blj_ttc_bottom_air_step_sat_271",
+          "V8b_non_blj_ttc_bottom_air_step_unsat_274"
+        ],
+        "data_files": ["proofs/smt2/EXPECTED_RESULTS.json"]
+      }
+    },
+    {
+      "id": "CLM-SIGNFLIP-DIVE-BONK",
+      "category": "actions_and_velocity",
+      "statement": "Flipping huge negative BLJ forwardVel to positive speed via ACT_DIVE wall bonk cannot reach set_mario_y_vel_based_on_fspeed to create vel[1] > +100.",
+      "status": "proved",
+      "scope": "Code path audit + 20.91M full-ROM frames from F0 = -2,718 / -4,544 / -15,000",
+      "evidence": {
+        "summary": "ACT_DIVE wall bonk flips -15,000 to +18,357.62 (1,536 runs > +100), but transitions directly into ACT_BACKWARD_AIR_KB where wallKickTimer == 0 blocks wall kicks, wall hits clamp forwardVel = -16, and landing clamps [-32, +32]. Empirical result: 0 / 20,911,881 frames exceeded vel[1] = 95.0.",
+        "counterexample_ids": ["CX-DIVE-BONK-SIGNFLIP"],
+        "campaign_ids": ["CAMP-W2A-SIGNFLIP"],
+        "data_files": ["data/counterexamples.json", "data/search_campaigns.json"]
+      }
+    },
+    {
+      "id": "CLM-UNCONDITIONAL-VEL-BOUND",
+      "category": "actions_and_velocity",
+      "statement": "Unconditional m->vel[1] in [-75, +100] holds across all SM64 (JP) actions.",
+      "status": "refuted",
+      "scope": "Unmodified SM64 (JP) with uncapped negative BLJ forwardVel",
+      "evidence": {
+        "summary": "Refuted by V1 (9 BLJs -> vel[1] = -111.77 < -75), V2 (26 BLJs -> (s16) wraparound upwarp), and V3 (negation breaks +100).",
+        "smt_proof_ids": [
+          "V1_blj_9iter_refutes_vel_ge_neg75",
+          "V2_blj_26iter_triggers_t1_08_s16_upwarp",
+          "V3_blj_negation_refutes_vel_le_pos100"
+        ],
+        "data_files": ["proofs/smt2/EXPECTED_RESULTS.json"]
+      }
+    },
+    {
+      "id": "CLM-UNCONDITIONAL-GFX-SYNC",
+      "category": "actions_and_velocity",
+      "statement": "Unconditional |header.gfx.pos[1] - m->pos[1]| <= 64 (or <= 500) holds across all TTC states.",
+      "status": "refuted",
+      "scope": "LEVEL_TTC moving clocks via align_with_floor(m)",
+      "evidence": {
+        "summary": "Refuted by live controller-only real-ROM witnesses: 4,976 from TTC spawn (clock 2), 7,714.14 on bottom spinner (clock 0), and 8,647 from a placed standing start (clock 0). G1-G3c remain valid only when excluding align_with_floor.",
+        "counterexample_ids": [
+          "CX-ALIGN-FLOOR-SPAWN-4976",
+          "CX-ALIGN-FLOOR-SPINNER-7714",
+          "CX-ALIGN-FLOOR-STANDING-8647"
+        ],
+        "data_files": ["data/counterexamples.json"]
+      }
+    },
+    {
+      "id": "CLM-SUBFRAME-FLOORHEIGHT-FRESHNESS",
+      "category": "actions_and_velocity",
+      "statement": "Sub-frame m->floorHeight freshness (floorHeight - pos[1] <= +78.0f) holds at every point inside execute_mario_action's while(inLoop).",
+      "status": "refuted",
+      "scope": "Mid-frame action transitions in execute_mario_action",
+      "evidence": {
+        "summary": "Refuted by F1 (act_ledge_grab -> let_go_of_ledge -> ACT_SOFT_BONK) and F2 (act_grabbed -> ACT_THROWN_BACKWARD). Repaired frame-start bound F3 bounds net 1-frame snap to <= +79.0f.",
+        "smt_proof_ids": [
+          "F1_let_go_of_ledge_refutes_t1_06_subframe",
+          "F2_act_grabbed_refutes_t1_06_subframe",
+          "F3_frame_start_floor_height_closes_t1_05_net_upwarp"
+        ],
+        "data_files": ["proofs/smt2/EXPECTED_RESULTS.json", "data/counterexamples.json"]
+      }
+    },
+    {
+      "id": "CLM-VOD-2013-CLIP-ROUTE",
+      "category": "vod_compatibility",
+      "statement": "No controller-only upwarp or floor == NULL event was found along the 2013 clip conditions (Slow or Stopped clock, bottom yellow spinner Slot 46, health < 8, standing/diving, shadow drawn).",
+      "status": "searched",
+      "scope": "61,854,169 bit-exact ROM frames across Slow (clk=0) and Stopped (clk=3)",
+      "evidence": {
+        "summary": "1,374,538 runs / 61,854,169 frames yielded 0 floor == NULL hits and 0 upwarps (Slow max_1f_dy = 233.49, max_gap = 7,714.14; Stopped max_1f_dy = 149.36, max_gap = 0.00).",
+        "campaign_ids": ["CAMP-2A-VOD-CLIP"],
+        "data_files": ["data/vod_constraints.json", "data/search_campaigns.json"]
+      }
+    },
+    {
+      "id": "CLM-OPEN-CRACK1-BLJ-RUNAWAY",
+      "category": "empirical_frontier",
+      "statement": "Open Crack #1: Can a 100% controller-only sequence from a normal landing in LEVEL_TTC bridge into the outward OOB rising-platform BLJ runaway basin (F0 <= -2,000 on Slot 69, -3,000 on Slot 68, or -4,000 on Thwomp Slot 116)?",
+      "status": "open",
+      "scope": "LEVEL_TTC dynamic rising platforms across all 4 clocks",
+      "evidence": {
+        "summary": "Placed-speed runs prove the runaway basin exists in unmodified SM64 (JP) (up to |F| = 4.36B and a live wraparound upwarp on Thwomp Slot 116). Across 415.6M completed frames plus 148.5M live frontier frames, normal-landing chains reached |F| = 5,091.5 inward and 1,117.2 outward with 0 runaways and 0 controller-only upwarps, but reachability is not formally closed.",
+        "counterexample_ids": [
+          "CX-BLJ-SLOT69-RUNAWAY",
+          "CX-BLJ-SLOT68-RUNAWAY",
+          "CX-BLJ-THWOMP-UPWARP"
+        ],
+        "campaign_ids": [
+          "CAMP-1A-SLOT68",
+          "CAMP-1B-SLOT69",
+          "CAMP-1C-SLOT71-116",
+          "CAMP-1D-CLUSTER",
+          "CAMP-1E-GEO-REPLAY",
+          "CAMP-W2-THRESHOLD",
+          "CAMP-W3-BASIN",
+          "CAMP-LIVE-CRACK1"
+        ],
+        "data_files": ["data/blj_runaway_thresholds.json", "data/search_campaigns.json"]
+      },
+      "caveats": "Not compatible with the 2013 clip (which shows standing/diving on bottom Slot 46, not 15+ pause-buffered BLJs on an upper elevator or Thwomp)."
+    },
+    {
+      "id": "CLM-OPEN-CRACK2-ALIGN-GAP-OOB",
+      "category": "empirical_frontier",
+      "statement": "Open Crack #2: Can a 100% controller-only sequence combine a large align_with_floor height split (|G_y - P_y| >= 500) with a next-frame find_floor == NULL outside (-2253, +2254)^2 (e.g. on one of the 9 OOB-penetrating push blocks) to trigger 0x802538BC?",
+      "status": "open",
+      "scope": "LEVEL_TTC moving clocks near OOB boundaries and 9 OOB-penetrating macro_ttc_push_block instances",
+      "evidence": {
+        "summary": "Both halves exist independently in the real ROM (align_with_floor splits up to 8,647; 2,971,172 completed + 2,929,085 frontier live floor == NULL hits on OOB push blocks). Across 57.78M completed frames plus 119.07M live frontier frames, 0 runs combined both halves on consecutive frames, but joint reachability is not formally UNSAT.",
+        "counterexample_ids": [
+          "CX-ALIGN-FLOOR-SPAWN-4976",
+          "CX-ALIGN-FLOOR-SPINNER-7714",
+          "CX-ALIGN-FLOOR-STANDING-8647"
+        ],
+        "campaign_ids": [
+          "CAMP-2B-GAP-OOB",
+          "CAMP-W2B-PUSHBLOCKS",
+          "CAMP-LIVE-CRACK2"
+        ],
+        "data_files": ["data/geometry_and_objects.json", "data/search_campaigns.json"]
+      },
+      "caveats": "Requires moving platforms (max_gap = 0.00 on Stopped clock across 38.34M frames) and leaving the interior shaft (-2253, +2254)^2."
+    }
+  ],
+  "retractions": [
+    {
+      "id": "R1",
+      "prior_claim": "A simplified physics kernel achieved 18.52B frames with 0-ULP parity against SM64 (JP).",
+      "disposition": "retracted",
+      "correction": "Differential testing against the exact recompiled SM64 (JP) ROM showed the simplified kernel matched on only 2 / 12,000 64-frame runs because it omitted dynamic objects and action branches. All empirical counts in this dataset come strictly from bit-exact SM64 (JP) execution.",
+      "evidence_refs": ["data/search_campaigns.json"]
+    },
+    {
+      "id": "R2",
+      "prior_claim": "Unconditional |header.gfx.pos[1] - m->pos[1]| <= 64 (or <= 500) holds across all actions.",
+      "disposition": "refuted",
+      "correction": "align_with_floor(m) updates m->pos[1] = m->floorHeight without updating header.gfx.pos[1], producing live controller-only splits of 4,976 (from spawn), 7,714.14 (bottom spinner), and 8,647 (standing start).",
+      "evidence_refs": ["CX-ALIGN-FLOOR-SPAWN-4976", "CX-ALIGN-FLOOR-SPINNER-7714", "CX-ALIGN-FLOOR-STANDING-8647"]
+    },
+    {
+      "id": "R3",
+      "prior_claim": "Unconditional m->vel[1] in [-75, +100] holds across all actions.",
+      "disposition": "refuted",
+      "correction": "Uncapped backwards BLJ speed feeds set_mario_y_vel_based_on_fspeed, breaking both -75 and +100 (V1-V3 SAT). Repaired non-BLJ TTC bounds [-75, +95] (and [-75, +69] bottom zone) are proved UNSAT (V5, V6).",
+      "evidence_refs": ["V1_blj_9iter_refutes_vel_ge_neg75", "V2_blj_26iter_triggers_t1_08_s16_upwarp", "V3_blj_negation_refutes_vel_le_pos100", "V5_inductive_non_blj_ttc_vel_range", "V6_inductive_non_blj_ttc_bottom_zone_vel_range"]
+    },
+    {
+      "id": "R4",
+      "prior_claim": "TTC has ~200 static triangles; audio invariant INV-07 spans one contiguous interval; sSampleDmas has 64 entries of 0x18 bytes.",
+      "disposition": "corrected",
+      "correction": "TTC has 1,150 static triangles (50% of the 2,300 cap) plus 59 dynamic collision objects (<= 1,526 total within r = 2000). INV-07 was split into 3 exact disjoint audio regions (all UNSAT vs thread stacks and P_FULL). sSampleDmas in sm64.jp.elf is 96 x 0x10 = 0x600 bytes (lcm(20, 16) = 80 still proves zero path to P_FULL).",
+      "evidence_refs": ["data/memory_and_binary_audit.json", "data/geometry_and_objects.json"]
+    },
+    {
+      "id": "R5",
+      "prior_claim": "Sub-frame m->floorHeight freshness holds throughout execute_mario_action.",
+      "disposition": "refuted",
+      "correction": "let_go_of_ledge -> ACT_SOFT_BONK (F1) and act_grabbed -> ACT_THROWN_BACKWARD (F2) leave floorHeight stale mid-frame; repaired frame-start invariant (F3) keeps net 1-frame snap <= +79.0f.",
+      "evidence_refs": ["F1_let_go_of_ledge_refutes_t1_06_subframe", "F2_act_grabbed_refutes_t1_06_subframe", "F3_frame_start_floor_height_closes_t1_05_net_upwarp"]
+    },
+    {
+      "id": "R6",
+      "prior_claim": "update_sliding_angle caps butt-slide speed to 100.0f before updating forwardVel; TTC bottom outer walls had 548,042 misses.",
+      "disposition": "corrected",
+      "correction": "update_sliding_angle sets forwardVel one frame before clamping slideVelX/Z to 100.0f. The 548,042 wall misses came from probing the nominal outer octagon behind TTC's inward-stepped NW wall (plane_d = -1790.4 / -1624.2); outward radial raycast confirms 0 / 1,800 bottom-zone escapes.",
+      "evidence_refs": ["data/geometry_and_objects.json"]
+    }
+  ]
+}
