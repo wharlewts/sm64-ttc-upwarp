@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "updated_utc": "2026-12-26",
   "totals": {
-    "completed_campaigns": 17,
+    "completed_campaigns": 18,
     "in_progress_campaigns": 0,
-    "completed_runs": 758515403,
-    "completed_frames": 25821766383,
+    "completed_runs": 32451560395,
+    "completed_frames": 1010751360823,
     "in_progress_runs": 0,
     "in_progress_frames": 0,
     "controller_only_upwarps": 0
@@ -380,7 +380,7 @@
         "max_1f_dy": 238.76,
         "combo_gap_then_null_upwarps": 0
       },
-      "notes": "Corroborated by exhaustive source-level audit of all m->pos[1] and header.gfx.pos[1] writers in src/game/, confirming vanilla align_with_floor y-desync is bounded <= 100 (0 in practice after perform_ground_step re-sync at mario_step.c:339) and post-sync rotating-platform y-desync is bounded to tens of units."
+      "notes": "Corroborated by exhaustive source-level audit of all m->pos[1] and header.gfx.pos[1] writers in src/game/, confirming 0 controller-only floor==NULL upward teleports found; align_with_floor desyncs > 100u still occur under low ceilings via GROUND_STEP_HIT_WALL_STOP_QSTEPS (0 in practice after perform_ground_step re-sync at mario_step.c:339) and post-sync rotating-platform y-desync is bounded to tens of units."
     },
     {
       "id": "CAMP-AMP-SURFACE-CRACK1",
@@ -432,6 +432,43 @@
         "full_rom_verified_max_gfx_desync": 0.0,
         "confirmed_upwarps": 0
       }
+    },
+    {
+      "id": "CAMP-TRILLION-CRACK1-BLITZ",
+      "name": "Trillion-Frame Evolutionary & Exact-ROM Crack #1 Sweep (All 4 Clocks, 59/59 Collidable Objects, 100% Unique-Elite Full-ROM Gated)",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_scope": "All 4 TTC clock settings (Slow, Fast, Random, Stopped), static geometry, and 59/59 standable collidable dynamic objects (incl. all 8 OOB-surviving objects: Slots 68, 69, 116, 36, and Pendulums 8-11) targeting ceiling-pin wraparound, multi-platform handoffs, ACT_WALKING OOB-pinned yaw steering, and ACT_JUMP wraparound",
+      "start_constraints": "Strictly normal-landing horizontal speed |f0| <= 32.0u/f across all 300-420 phase frames; both Start-pause-buffered (pb=1) and unbuffered (pb=0) inputs; every unique harvested GPU elite replayed in 100% unmodified SM64 (JP) ROM (zc_verify_full)",
+      "runs": 31693044992,
+      "frames": 984929594440,
+      "upwarp_hits": 0,
+      "metrics": {
+        "exact_rom_cpu_frames": 147788117220,
+        "gpu_accelerated_funnel_frames": 837141477220,
+        "unique_gpu_elites_full_rom_verified": 21188,
+        "standable_collidable_dynamic_objects_verified": "59/59 (100%)",
+        "parity_10k_clk1_v27_gpu_vs_snapshot_exact": "9700/10000 (97.00%)",
+        "parity_10k_clk1_v27_gpu_vs_snapshot_tol001": "9703/10000 (97.03%)",
+        "parity_10k_clk1_v27_gpu_vs_full_rom_exact": "9414/10000 (94.14%)",
+        "parity_10k_clk1_v27_gpu_vs_full_rom_tol001": "9417/10000 (94.17%)",
+        "parity_10k_clk1_v30_cull0_vs_snapshot_tol001": "9727/10000 (97.27%)",
+        "parity_10k_clk1_v30_cull1_exact_oCollisionDistance_tol001": "9713/10000 (97.13%)",
+        "full_rom_peak_spd_clk0_slow": 6178.01,
+        "full_rom_peak_spd_clk1_fast": 6056.98,
+        "full_rom_peak_spd_clk2_random": 10905.5,
+        "full_rom_peak_spd_clk3_stopped": 6017.5,
+        "full_rom_peak_rising_slot8_to_slot68_clk0": 2880.45,
+        "full_rom_peak_rising_slot8_to_slot68_clk2": 2864.7,
+        "full_rom_peak_1f_dy": 293.36
+      },
+      "notes": "Combines 147.79B exact-ROM CPU frames and 837.14B GPU-accelerated evolutionary funnel frames (v2.7 + v3.0 anti-blindspot with runtime oCollisionDistance^2 culling, 3D ZXY platform rotation, exact-slot probe_y floor peeling, and zero-collision slot-partitioned MAP-Elites). All 21,188 unique GPU elites were confirmed in unmodified SM64 (JP) ROM with 0 controller-only upwarps. Strictly excludes separate non-campaign audit shards."
     }
   ]
 }

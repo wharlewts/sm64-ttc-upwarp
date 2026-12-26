@@ -6,40 +6,42 @@
 
 This repo is a pure-data archive of our formal proofs, counterexamples, binary audit numbers, and empirical search results on the *Super Mario 64* (JP) Tick Tock Clock upwarp.
 
-There is no emulator code, search harness, copyrighted ROM data, or game source code in here. Everything is plain JSON (with JSON Schema Draft 2020-12 files in `schemas/`) and standalone SMT-LIB 2.6 proofs in `proofs/smt2/` so anyone can check the numbers or pick up the two remaining open questions with whatever solver or emulator they want.
+There is no emulator code, search harness, copyrighted ROM data, or game source code in here. Everything is plain JSON (with JSON Schema Draft 2020-12 files in `schemas/`) and **32 standalone SMT-LIB 2.6 proofs** in `proofs/smt2/` so anyone can verify every number or investigate the remaining open questions with whatever solver or emulator they choose.
 
-## Where things stand
+## Strict 4-Pillar Summary
 
-A single bit-24 flip on `gMarioStates[0].pos[1]` (`0x80339E40`: `0xC5837800` to `0xC4837800`, `+3,155.25` units) is sufficient and lands Mario alive on `y = -2487.0` with 2 wedges of damage in unmodified SM64 (JP).
+1. **Demonstrated Software Behavior (Unmodified SM64 JP ROM):**
+   - Flipping single bit 24 (`XOR 0x01000000`, `1 → 0`) of `gMarioStates[0].pos[1]` (`0x80339E40`: `0xC5837800` → `0xC4837800`, `+3,155.25` units) reproduces an alive landing on `y = -2487.0` with 2 wedges of fall damage.
+   - Across the entire SM64 (JP) ROM binary, there are **exactly two** direct `header.gfx.pos → m->pos` copy sites: `update_mario_geometry_inputs()` (`0x802538C4`, `floor == NULL`) and `act_grabbed()` (`0x8025F814`). On Heave-Ho (`0x802B13B4`), `case 1` preserves `header.gfx.pos`, enabling a live placed interior upwarp up to `+5,169.0u` in TTC (geometrically blocked for controller-only `align_with_floor` entry inside Heave-Ho's `1,263.9u` reach) and a 100% controller-only `+152.1u` water-to-air interior upwarp in WDW via `update_water_pitch`.
+   - Rotating/tilting dynamic objects (`bhvTTCRotatingSolid`, `bhvTTCSpinner`, `bhvTTCPendulum`, `bhvTTMRollingLog`) produce 100% controller-only self-ceiling `align_with_floor` zero-damage live-floor teleports (including 182 frames from TTC spawn `-445.8u` on Slot 47, `-10,471.2u` top-to-bottom on Slot 7, and `-2,497.3u` on TTM Slot 88).
+2. **Mathematical Impossibility Results (Machine-Checked `UNSAT` & Exhaustive Enumerations):**
+   - **32 standalone SMT-LIB 2.6 proofs** (`20 UNSAT`, `12 SAT` controls/witnesses, all vacuity-checked in Z3 4.13.3): interior static death-plane coverage (`P1`–`P5`, `20,304,036` `s16` points), sub-frame floor snap (`F1`–`F3`), scoped `G_y - P_y` sync (`G1`–`G3c`), non-BLJ velocity/air-step/1f-rise ceilings (`V1`–`V8b`, `C8`), cross-course RAM disjointness (`C4`), Slot 68/116 `oCollisionDistance` handoff bounds (`C1`, `C6`), conditional wrap bounds (`C3`, `C7`), global non-rising TTC diameter ceiling-pin wrap bound (`C10` v2, `|fv| ≤ 68,189.0f`), and exact JP `0x80339E40` single-bit-24 uniqueness (`C9a`, `C9b`).
+   - Exact Bron-Kerbosch + live JP surface-pool ceiling (`1,324 / 2,300` surfaces, `3,948 / 7,000` nodes), `37,419`-store / `72`-DMA / `12`-OOB-buffer closure (with `545` dynamic-pointer stores source-audited), `gMarioPlatform` TTC entry/interior closure, and exhaustive `196,304`-class VI-475 & `19,046,400`-bit all-RAM single-bit flip sweeps.
+3. **Empirical Search Bounds (Not Mathematical Impossibility):**
+   - **`1,010,751,360,823` (`1.0108 TRILLION`) completed cumulative frames** across all 4 TTC clocks (`18` completed campaigns; **`21,188 / 21,188`** unique GPU elites confirmed bit-exact in unmodified SM64 JP ROM; **`59 / 59` (`100%`)** standable collidable dynamic objects covered) → **`0` confirmed controller-only upwarps**.
+   - Peak normal-landing (`|f0| ≤ 32`) unmodified-ROM speeds: **`10,905.5`** (Clock 2 Slot 42 vs `10,977` ray cap), **`6,178.01`** (Clock 0 Slot 6), **`6,056.98`** (Clock 1 Slot 6), **`6,017.5`** (Clock 3 Slot 30).
+   - **Slot 8 → Slot 68 real-culled cross-shaft handoff:** Reached **`2,880.45`** (Clock 0) and **`2,864.70`** (Clock 2) under true `oCollisionDistance = 400.0f`, but on Fast Clock 1 (`+10 u/f`), `lcm(96, 120) = 480` phase-locks Slot 8 and Slot 68 leaving a `21.6u` vertical gap (forcing `ACT_LEDGE_GRAB` at `-1,189.37`).
+   - Two software cracks (`docs/open-problems.md`) remain formally open for arbitrary-horizon controller sequences (both empirically zero-hit and incompatible with the 2013 clip in `data/vod_constraints.json`). All eight retractions/corrections (`R1`–`R8`) are logged permanently in `data/claims_ledger.json`.
+4. **Speculative / Inferential Hardware Causation:**
+   - Because no original `.m64` or RAM dump survives from the 2013 recording, physical causation is strictly inferential rather than deductively proved. Intermittent RDRAM variable retention time (VRT) / `+3.3V` rail droop (`1 → 0` polarity) and VR4300i D-cache line 484 6T SRAM SEU rank ahead of external RDRAM sea-level cosmic-ray SEU.
 
-On the software necessity side, we closed memory corruption (`37,419` stores + 12 OOB buffers), libultra thread preemption / lazy FPU / D-cache line 484 races (`458/458` preemption PCs + 33 audio/GFX races), cross-course carryover (`VERSION_JP` `gMarioPlatform` + all 60 `MarioState` fields), object-slot recycling, interior death-plane floor coverage (`20,304,036` `s16` points + SMT), bottom-zone wall enclosure (`0/1,800` radial escapes), non-BLJ bottom-zone air-step rise (`< +274.0`), and `ACT_DIVE` wall-bonk sign-flips (`-15,000` to `+18,357.62`, trapped in `ACT_BACKWARD_AIR_KB`).
+## Verify the 32 SMT-LIB 2.6 proofs
 
-We also refuted three earlier assumptions on the real ROM and logged all six retractions/corrections in `data/claims_ledger.json` so nobody wastes time repeating them.
-
-That leaves **two open software cracks** (`docs/open-problems.md`) that have zero controller-only hits across `556.8M` completed bit-exact ROM frames (plus `267.6M` ongoing frontier frames), but are still empirically searched rather than formally proved impossible:
-
-1. **Rising-platform BLJ runaway into OOB (`data/blj_runaway_thresholds.json`):** Placed speeds hit a sharp runaway cliff on Slot 69 (`F0 = -2,000` -> `2.95M`), Slot 68 (`F0 = -3,000` -> `4.36B`), and Thwomp Slot 116 (`F0 = -4,000` -> `1.75M` + live wraparound upwarp). Normal landings reached `5,091.5` facing inward and `1,117.2` facing outward into the OOB cone, with `0` runaways so far.
-2. **`align_with_floor` height split + next-frame `floor == NULL` (`data/counterexamples.json`):** Controller-only inputs on moving clocks split `|header.gfx.pos[1] - m->pos[1]|` up to `8,647`, and 9 `macro_ttc_push_block` objects extend `237` units past `|z| = 2254` into OOB. Turning that into an upwarp requires hitting `floor == NULL` on the very next frame; `0` runs have combined both halves so far.
-
-Neither open crack fits the 2013 clip (`data/vod_constraints.json`: standing/diving on bottom yellow spinner Slot 46, Slow or Stopped clock, `health < 8`, `61.85M` frames searched with `0` `floor == NULL` hits and `0` upwarps).
-
-## Verify the 23 SMT-LIB 2.6 proofs
-
-You can check every `.smt2` file against `proofs/smt2/EXPECTED_RESULTS.json` using `bitwuzla`, `z3`, or `cvc5`:
+You can check every `.smt2` file against `proofs/smt2/EXPECTED_RESULTS.json` using `z3`, `bitwuzla`, or `cvc5`:
 
 ```bash
 for f in proofs/smt2/*.smt2; do
   printf "%-58s " "$(basename "$f")"
-  bitwuzla "$f"
+  z3 "$f"
 done
 ```
 
 ## What is in this repo
 
-- `proofs/smt2/` — 23 standalone SMT-LIB 2.6 (`QF_BV` / `QF_BVFP`) proofs and `EXPECTED_RESULTS.json`.
+- `proofs/smt2/` — **32** standalone SMT-LIB 2.6 (`QF_BV` / `QF_BVFP`) proofs and `EXPECTED_RESULTS.json`.
 - `schemas/` — JSON Schema Draft 2020-12 definitions for claims, counterexamples, search campaigns, and proof entries.
 - `data/` — Normalized JSON datasets (`target_rom.json`, `claims_ledger.json`, `counterexamples.json`, `search_campaigns.json`, `blj_runaway_thresholds.json`, `memory_and_binary_audit.json`, `geometry_and_objects.json`, `vod_constraints.json`).
-- `docs/` — Format guide (`docs/data-format.md`), methodology (`docs/methodology.md`), and the two open problems (`docs/open-problems.md`).
+- `docs/` — Format guide (`docs/data-format.md`), methodology (`docs/methodology.md`), and open problems (`docs/open-problems.md`).
 
 ## License
 

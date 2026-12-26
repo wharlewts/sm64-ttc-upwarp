@@ -11,11 +11,11 @@ This repository stores only machine-readable data, JSON Schemas, standalone SMT-
 
 | Path | Contents |
 | --- | --- |
-| `proofs/smt2/*.smt2` | 23 standalone SMT-LIB 2.6 proof and witness files (`QF_BV` / `QF_BVFP`). |
+| `proofs/smt2/*.smt2` | 32 standalone SMT-LIB 2.6 proof and witness files (`QF_BV` / `QF_BVFP`). |
 | `proofs/smt2/EXPECTED_RESULTS.json` | Expected solver verdict (`sat` or `unsat`), logic, scope notes, and reference solve time for each `.smt2` file. |
 | `schemas/*.schema.json` | JSON Schema Draft 2020-12 contracts for claims, counterexamples, search campaigns, and SMT proof index entries. |
 | `data/target_rom.json` | Target SM64 (JP) ROM identity hashes and virtual/physical RAM addresses (no copyrighted bytes). |
-| `data/claims_ledger.json` | Master table of proved, refuted, searched, and open claims, plus explicit retractions (`R1`–`R6`). |
+| `data/claims_ledger.json` | Master table of proved, refuted, searched, and open claims, plus explicit retractions (`R1`–`R8`). |
 | `data/counterexamples.json` | Exact coordinates, yaws, IEEE-754 hex floats, actions, and explanations for every witness. |
 | `data/search_campaigns.json` | Completed and in-progress bit-exact ROM search campaigns, frame counts, and peak metrics. |
 | `data/blj_runaway_thresholds.json` | Exact placed-speed vs. normal-landing BLJ runaway threshold cliffs across TTC dynamic objects. |
@@ -23,7 +23,7 @@ This repository stores only machine-readable data, JSON Schemas, standalone SMT-
 | `data/geometry_and_objects.json` | TTC static surface breakdown, death-plane coverage, wall raycast, and OOB-penetrating push-block coordinates. |
 | `data/vod_constraints.json` | Observable HUD, geometry, and timing constraints from the 2013 recording. |
 
-## Re-Verifying the 23 SMT-LIB 2.6 Proofs
+## Re-Verifying the 32 SMT-LIB 2.6 Proofs
 
 Every `.smt2` file ends cleanly with `(check-sat)` and outputs a single `sat` or `unsat` verdict with no solver-specific flags required.
 
@@ -45,7 +45,7 @@ for f in proofs/smt2/*.smt2; do
 done
 ```
 
-Compare each line against `expected_verdict` in `proofs/smt2/EXPECTED_RESULTS.json`. All 23 files should match 100%. Note that floating-point bit-blasting queries (`V7a`–`V8b`) and bit-vector cross-product checks (`P1`, `P3`) solve fastest in `bitwuzla` (under ~40 seconds each); `z3` and `cvc5` may take longer on `QF_BVFP`.
+Compare each line against `expected_verdict` in `proofs/smt2/EXPECTED_RESULTS.json`. All 32 files should match 100%. Note that floating-point bit-blasting queries (`V7a`–`V8b`, `C8`) and bit-vector cross-product checks (`P1`, `P3`) solve cleanly in `z3` (4.13.3+) and `bitwuzla`.
 
 ## Appending New Results
 

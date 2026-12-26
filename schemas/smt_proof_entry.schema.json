@@ -35,7 +35,9 @@
               "floor_height_freshness",
               "gfx_pos_sync_excluding_align_with_floor",
               "velocity_and_air_step",
-              "death_plane_coverage"
+              "death_plane_coverage",
+              "crack1_blj_reachability",
+              "crack2_and_memory_closure"
             ]
           },
           "logic": { "type": "string", "enum": ["QF_BV", "QF_BVFP"] },

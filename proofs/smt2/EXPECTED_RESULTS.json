@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "smtlib_standard": "SMT-LIB 2.6",
-  "reference_solver": "Bitwuzla 0.11.1 (exact IEEE-754 binary32 RNE + VR4300i FCSR.FS=1 flush-to-zero)",
-  "total_proofs": 23,
+  "reference_solver": "Bitwuzla 0.11.1 / Z3 4.13.3 (exact IEEE-754 binary32 RNE + VR4300i FCSR.FS=1 flush-to-zero)",
+  "total_proofs": 32,
   "proofs": [
     {
       "id": "F1_let_go_of_ledge_refutes_t1_06_subframe",
@@ -240,6 +240,99 @@
       "role": "positive_control",
       "reference_solve_seconds": 0.0324,
       "description": "Positive control: relaxing y >= -8269.0f to y >= -8270.0f makes height_fails satisfiable, confirming the exact lower height boundary of P4."
+    },
+    {
+      "id": "C1_slot68_collision_dist_blocks_handoff",
+      "file": "C1_slot68_collision_dist_blocks_handoff.smt2",
+      "group": "crack1_blj_reachability",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 34.23,
+      "description": "Proves in VR4300i binary32 (FCSR.FS=1 FTZ, RNE) that no frame-start Mario position inside bhvTTCElevator's oCollisionDistance = 400.0f ball (behavior_data.c:5527, surface_load.c:775) can step unobstructed quarter-step 0 at |fv| >= 3000.0f (q >= 750.0f) and land inside Upper Elevator Slot 68's exact 45-deg-rotated collision footprint (ttc_seg7_collision_clock_platform, max center-to-vertex radius 286.819u, bounded by R = 286.88u; 400 + 286.88 = 686.88 < 750)."
+    },
+    {
+      "id": "C3_slot42_ceiling_pin_below_s16_wrap",
+      "file": "C3_slot42_ceiling_pin_below_s16_wrap.smt2",
+      "group": "crack1_blj_reachability",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 8.03,
+      "description": "Conditional arithmetic theorem in VR4300i binary32: proves that for any speed |fv| <= 21164.0f (~2x the empirical Slot 42 Clock 2 full-ROM ceiling-pin record), neither 1-frame horizontal displacement nor ACT_JUMP / ACT_DOUBLE_JUMP vertical velocity can reach +-32768.0f (s16) wraparound."
+    },
+    {
+      "id": "C4_cross_course_0x8038be24_0x803319ec_closure",
+      "file": "C4_cross_course_0x8038be24_0x803319ec_closure.smt2",
+      "group": "crack2_and_memory_closure",
+      "logic": "QF_BV",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 0.03,
+      "description": "Proves in QF_BV that cross-course RAM addresses 0x8038BE24 (level_script.c static s32 sRegister) and 0x803319E8..0x803319EF (ttc_spinner.inc.c read-only sTTCSpinnerSpeeds = {200, 600, 200, 0}, 0 ROM stores in SM64 JP) are strictly disjoint from P_FULL and JP gObjectPool [0x8033C118, 0x8035FB17]."
+    },
+    {
+      "id": "C6_slot116_thwomp_collision_dist_blocks_handoff",
+      "file": "C6_slot116_thwomp_collision_dist_blocks_handoff.smt2",
+      "group": "crack1_blj_reachability",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 9.991,
+      "description": "Proves in exact VR4300i binary32 that for Top Thwomp Slot 116 (bhvThwomp at (1919, 6191, 1919), yaw 225 deg, SCALE 1.4x, default oCollisionDistance = 1000.0f from spawn_object.c:272, scaled collision octagon |dx|,|dz| <= 261, |dx+-dz| <= 311): (1) no quarter-step 0 at |forwardVel| >= 5468.0f (q >= 1367.0f) from inside the oCollisionDistance = 1000.0f ball can land on Slot 116 (closing direct handoffs from all >5468 TTC ceiling-pins: Slot 42 10581.7, Slot 30 5813.9, Slot 6 5633.9, Slot 7 5608.3), and (2) no quarter-step 0 from Thwomp's y = 6191 base platform ([1629, 2208]^2) at the placed runaway cliff |forwardVel| >= 4000.0f (q >= 1000.0f) can land on Slot 116.",
+      "scope_note": "Covers unobstructed qstep 0 at |fv| >= 5468 (loading ball) and |fv| >= 4000 (Thwomp base platform). Unmodified-ROM placed runaway threshold is F_min = 2075 (pb=1) / 2300 (pb=0), closed separately by empty k>=1 backward cone and +240u max ACT_LONG_JUMP vertical rise (< 463u gap from y=6191)."
+    },
+    {
+      "id": "C7_slot30_clock3_ceiling_pin_below_s16_wrap",
+      "file": "C7_slot30_clock3_ceiling_pin_below_s16_wrap.smt2",
+      "group": "crack1_blj_reachability",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 12.9455,
+      "description": "Proves in exact VR4300i binary32 that for Clock 3 (TTC_SPEED_STOPPED) Slot 30 (bhvTTCCog at (-708, -1606, -1589)) up to |forwardVel| <= 12100.0f (>2.08x the 5813.9 full-ROM / 5816.0 zero-copy record), across full TTC horizontal bounds including OOB push blocks ([-2490, +2490]) and vertical span [-5212, +7300], no intermediate or final quarter-step (1..4) horizontally or vertically under ACT_JUMP/ACT_STEEP_JUMP, ACT_DOUBLE_JUMP, ACT_LONG_JUMP, or bounce negation (-vy/2) reaches +/-32768.0f ((s16) wraparound / PU boundary)."
+    },
+    {
+      "id": "C8_single_frame_vertical_displacement_ceiling",
+      "file": "C8_single_frame_vertical_displacement_ceiling.smt2",
+      "group": "velocity_and_air_step",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 95.8146,
+      "description": "Proves in exact VR4300i binary32 across the entire TTC vertical domain y0 in [-8269.0f, +7500.0f] that combining pre-action apply_mario_platform_displacement() (|dPosY| <= 40.0f, strictly bounding all 58 dynamic TTC objects whose exact max is 32.52f on bhvTTCRotatingSolid) with every standard non-warp action path (perform_air_step with non-BLJ vy in [-75, +95] plus +78 floor snap or +160+78 ledge grab; perform_ground_step with 4 consecutive +78 floor snaps; stationary_ground_step; and Slot 117 pole climb <= +16.0f) can never achieve single-frame dy >= +1000.0f without (s16) coordinate wraparound, PU teleport, or non-controller memory corruption.",
+      "scope_note": "Covers standard non-warp step paths (perform_air_step, perform_ground_step, stationary_ground_step, pole climb); explicitly excludes graphics-to-physics header.gfx.pos -> m->pos copy paths (update_mario_geometry_inputs floor==NULL at 0x802538C4 and Heave-Ho act_grabbed at 0x8025F814), (s16) coordinate wraparound, and hardware memory faults."
+    },
+    {
+      "id": "C9a_pos_y_single_bit_flip_uniqueness",
+      "file": "C9a_pos_y_single_bit_flip_uniqueness.smt2",
+      "group": "crack2_and_memory_closure",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 0.5128,
+      "description": "Proves in exact QF_BVFP for gMarioStates[0].pos[1] (0x80339E40 in SM64 JP) across every IEEE-754 binary32 value in the TTC lower shaft [-4300.0f, -2900.0f] and all 32 single-bit flips: (1) only bits {22, 23, 24, 26, 30} can ever land in [-2200, +1500] with dy in [+1000, +4500] ({23, 24, 26, 30} on Slot 46 [-4300, -4096]; {22, 24, 26, 30} on [-3300, -2900]; 27/32 bits strictly excluded), and (2) under the observed 2013-clip 2-wedge middle-hand landing band (y' < -173.0f upper-deck ceiling and y' - (-2487.0f) > 1150.0f fall-damage threshold per mario_actions_airborne.c:78), bit 24 (mask 0x01000000) is the unique single bit out of all 32."
+    },
+    {
+      "id": "C9b_pos_y_bit24_flip_sufficiency_witness",
+      "file": "C9b_pos_y_bit24_flip_sufficiency_witness.smt2",
+      "group": "crack2_and_memory_closure",
+      "logic": "QF_BVFP",
+      "expected_verdict": "sat",
+      "role": "positive_control",
+      "reference_solve_seconds": 0.1209,
+      "description": "Positive sufficiency control paired with C9a: confirms in exact QF_BVFP that flipping bit 24 (0x01000000) of gMarioStates[0].pos[1] (0x80339E40) at the documented Slot 46 coordinate y = -4207.0f (0xC5837800) yields exact y' = -1051.75f (0xC4837800, dy = +3155.25f), strictly below the -173.0f ceiling and with fall height 1435.25f in (1150.0f, 3000.0f] onto the -2487.0f middle clock hand (exact 2-wedge fall damage)."
+    },
+    {
+      "id": "C10_global_ttc_diameter_below_s16_wrap",
+      "file": "C10_global_ttc_diameter_below_s16_wrap.smt2",
+      "group": "crack1_blj_reachability",
+      "logic": "QF_BVFP",
+      "expected_verdict": "unsat",
+      "role": "safety_proof",
+      "reference_solve_seconds": 4.38,
+      "description": "Global TTC Floor-Set Diameter Ceiling-Pin Bound (v2): proves in exact VR4300i binary32 that even padding TTC's exact global convex-hull diameter (7043.49u) by the exact max 2-call wall-overlap push (533.05u => 30306.16f) and allowing both the final 1.5x breakout jump (45459.24f) and a hypothetical 1-frame Pedro-spot OOB jump (68189.0f), neither quarter-step 0 horizontal displacement nor ACT_JUMP / ACT_DOUBLE_JUMP vertical velocity can reach +-32768.0f (s16) wraparound.",
+      "scope_note": "Strictly covers non-rising grounded launches; rising platforms (Slots 68, 69, 116, 36, and swinging Pendulums 8-11) are audited and closed separately."
     }
   ]
 }

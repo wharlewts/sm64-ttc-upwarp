@@ -1,41 +1,43 @@
 # Open Problems
 
-With memory corruption, thread/FPU/D-cache races, cross-course carryover, object-slot recycling, interior `floor == NULL`, non-BLJ bottom-zone air-step rise, and `ACT_DIVE` wall-bonk sign-flips closed, **two exact software mechanisms** remain open in unmodified *Super Mario 64* (JP) `LEVEL_TTC`. Neither matches the observable constraints of the 2013 clip (`data/vod_constraints.json`), but neither has been formally proved unreachable from power-on across all possible controller histories.
+With memory corruption, surface/object-pool overflow, thread/FPU/D-cache races, cross-course carryover, object-slot recycling, interior `floor == NULL`, non-BLJ standard-step vertical rise, `ACT_DIVE` wall-bonk sign-flips, and non-rising ceiling-pin `(s16)` wraparound (`C10` v2) closed, **two exact software mechanisms** remain formally open for arbitrary-horizon controller histories in unmodified *Super Mario 64* (JP) `LEVEL_TTC`. Neither matches the observable constraints of the 2013 clip (`data/vod_constraints.json`), and both have **`0` confirmed controller-only upwarps** across **`1,010,751,360,823` (`1.01T`)** completed cumulative frames.
 
 ---
 
-## Open Problem #1: Controller-Only Entry Into Rising-Platform BLJ Runaway
+## Open Problem #1: Controller-Only Entry Into Rising/Swinging-Platform BLJ Runaway
 
 ### What Is Already Proved / Reproduced
 - In `VERSION_JP`, `ACT_LONG_JUMP` multiplies `forwardVel *= 1.5f` with no negative cap.
-- `proofs/smt2/V2_blj_26iter_triggers_t1_08_s16_upwarp.smt2` (`sat`) shows 26 BLJs + `ACT_JUMP` trigger a same-frame `(s16)` coordinate wraparound upwarp >= `+3000.0f`.
-- In unmodified SM64 (JP), placed outward speeds on rising platforms lock onto the OOB `floor == NULL` backstop and explode:
-  - **Slot 69 (Lower Elevator, Fast clock, `(-1524, -1434, 1129)`, `yaw = 14336`):** `F0 = -1,900` hits the outer octagon wall (`X = -2080`) and stops dead; **`F0 = -2,000`** lands quarter-step 1 at `X = -2024` (missing the wall by `6` units) and quarter-step 2 at `X = -2524 < -2254` (OOB), locking in place and exploding to **`|F| = 2,948,842.0`** in 19 jumps.
-  - **Slot 68 (Upper Elevator, Fast clock, `(-1179, 465, 1413)`, `yaw = 14336`):** `F0 = -2,000` stops at `4,490.6`; **`F0 = -3,000`** explodes to **`|F| = 4,361,484,800.0`** in 35 jumps.
-  - **Slot 116 (Top Thwomp, Stopped clock, `(1919, 6191, 1919)`):** **`F0 = -4,000`** reaches **`|F| = 1,751,239.0`** in 29 frames and executes a live `(s16)` wraparound upwarp.
+- `platform_displacement.c:122-123` never adds `oVelY` to Mario's Y coordinate, so any surface rising `> +7.5 u/f` satisfies `ny <= m->floorHeight` on an OOB quarter-step 0 (`AIR_STEP_LANDED`).
+- **Complete inventory of all 8 OOB-surviving TTC objects (live-verified in unmodified SM64 JP):**
+  - **4 unbounded runaway objects:**
+    - **Slot 69 (`bhvTTCElevator`, Fast clock, `oCollisionDistance = 400.0f`):** true `F_min = 850` (`pb=1`) / `1,325` (`pb=0`) → peaks `> 2.95M`.
+    - **Slot 68 (`bhvTTCElevator`, Fast clock, `oCollisionDistance = 400.0f`):** true `F_min = 1,175` (`pb=1`) / `1,650` (`pb=0`) → peaks `12.97B`.
+    - **Slot 116 (`bhvThwomp`, all 4 clocks, `oCollisionDistance = 1000.0f`):** true `F_min = 2,075` (`pb=1`) / `2,300` (`pb=0`) → live `(s16)` wraparound upwarp at `-4,000`.
+    - **Slot 36 (`bhvTTCPitBlock`, Clocks 0/1/2, `oCollisionDistance = 350.0f`):** true `F_min = 2,800` (`pb=1`) / `3,200` (`pb=0`) → live `5.91M` (Slow) / `1.84M` (Fast).
+  - **4 multi-jump OOB multipliers:** **Pendulums Slots 8–11 (`bhvTTCPendulum`, Clocks 0/1/2, `oCollisionDistance = 1500.0f`):** sustain 4–5 consecutive OOB `1.5×/f` BLJs (`F_min = 2,000`; live witness `-8,000 → -60,738.8`).
+- **Non-rising ceiling-pins are formally closed below `(s16)` wraparound (`C10` v2, `unsat`):** TTC's global convex-hull diameter (`7,043.49u` + `533.05u` max wall push) bounds every surviving non-rising ceiling-pin below `30,306.16`, and even allowing jump `k+1` (`45,459.24`) and a 1-frame Pedro-spot jump `k+2` (`68,189.0`) cannot reach `±32,768` on `q0` or `ACT_JUMP` Y.
 
 ### The Exact Geometric Gap
-- From normal landings (`|F0| <= 32`) facing **inward** into the shaft, controller-only chains reach **`|F| = 4,544`–`5,091.5`** (well above the `-2,000` threshold), but Mario is facing away from OOB.
-- From normal landings facing **outward** into the OOB yaw cone (`[8192..34816]`), the ~300-unit platform width limits speed buildup to **`|F| = 1,117.2`** before hitting the outer octagon wall.
-- During `ACT_LONG_JUMP` and `ACT_LONG_JUMP_LAND`, stick input cannot freely rotate `faceAngle[1]` to redirect inward speed outward without losing speed.
+- Normal-landing (`|f0| ≤ 32`) unmodified-ROM records across `1.01T` frames (covering `59/59` collidable dynamic objects): **`10,905.5`** (Clock 2 Slot 42 vs `10,977` ray cap), **`6,178.01`** (Clock 0 Slot 6), **`6,056.98`** (Clock 1 Slot 6), **`6,017.5`** (Clock 3 Slot 30).
+- **Nearest miss (`Slot 8 → Slot 68`):** `Slot 8` Pendulum *does* execute a genuine unmodified-ROM cross-shaft handoff onto `Slot 68` under real `oCollisionDistance = 400.0f` (`2,880.45` Slow, `2,864.70` Random, including `2,326.29` strictly inside Slot 68's runaway speed band). However, on Fast Clock 1 (`+10 u/f`), `Slot 8` (period `96f`) and `Slot 68` (period `120f`) are phase-locked modulo `lcm(96, 120) = 480`, leaving Slot 68 `21.6u` above Mario's landing ceiling (forcing `ACT_LEDGE_GRAB` at `-1,189.37`).
+- `{ACT_LONG_JUMP ↔ ACT_LONG_JUMP_LAND}` is a closed automaton (`act_crouch_slide` requires strictly positive `forwardVel > +10.0f`), preventing wall-kicks or `ACT_WALKING` steering from bridging back into BLJ.
 
 ### Question to Settle
-Can a 100% controller-only sequence from a normal landing in `LEVEL_TTC` reach `forwardVel <= -2,000` on Slot 69 (or `<= -3,000` on Slot 68, or `<= -4,000` on Slot 116) while aligned into the outward OOB cone — either via a speed-preserving yaw redirection, a multi-platform handoff, or another dynamic-object phase — OR can the outward-cone reachable velocity set be formally bounded strictly above `-2,000`?
+Can any arbitrary-horizon controller-only multi-hop sequence ignite any of the 8 OOB-surviving objects (or break the `lcm(96, 120) = 480` Clock-1 phase lock between Slot 8 and Slot 68), OR can all 8 objects be formally closed by machine-checked multi-frame reachability proofs?
 
 ---
 
-## Open Problem #2: Combining `align_with_floor` Height Desync With Next-Frame `floor == NULL`
+## Open Problem #2: Converting an `align_with_floor` Height Split Into an Upward Teleport
 
-### What Is Already Proved / Reproduced
-- `perform_ground_step` copies `m->pos` to `m->marioObj->header.gfx.pos` before returning `GROUND_STEP_HIT_WALL` / `GROUND_STEP_NONE` under a low moving ceiling. Immediately afterward, `act_crawling` (missing `break` fallthrough) and `common_slide_action` call `align_with_floor(m)`, setting `m->pos[1] = m->floorHeight` **without** updating `header.gfx.pos[1]`.
-- Controller-only splits on unmodified SM64 (JP) reach **`4,976`** from TTC spawn (Random clock), **`7,714.14`** near bottom spinner Slot 46 (Slow clock, at `z = 2218.33`), and **`8,647`** from a standing start (Slow clock).
-- To convert that split into an upward teleport via `0x802538BC` (`vec3f_copy(m->pos, m->marioObj->header.gfx.pos)`), `find_floor(m->pos)` must return `NULL` on the **immediately following frame** before `header.gfx.pos` resyncs.
-- By `proofs/smt2/P1`–`P4`, `find_floor` is strictly non-NULL everywhere inside `(-2253, +2254)^2` for `y >= -8269.0f`.
-- However, `9` `macro_ttc_push_block` instances (`data/geometry_and_objects.json`, IDs `17, 21–28`) extend `237` units past `|z| = 2254` (to `|z| = 2489..2490`) and produce millions of live controller-only `floor == NULL` events when retracting into OOB.
+Binary audit of the entire SM64 (JP) ROM confirms **exactly two** direct `header.gfx.pos → m->pos` copy consumers exist, splitting Crack #2 into two distinct sub-problems:
 
-### The Exact Geometric Gap
-- Both halves occur easily on their own (`|G_y - P_y|` up to `8,647`, and `5.9M+` live `floor == NULL` events on the OOB push blocks across completed + ongoing campaigns).
-- Across `176.8M+` targeted frames (`57.78M` completed + `119.07M` ongoing frontier), `0` runs have produced both a large `align_with_floor` split (`>= 500`) and a next-frame `floor == NULL` (either by crossing `|x| >= 2254` / `|z| >= 2254` or dropping below `y = -8269`).
+### #2A — `align_with_floor` + Next-Frame `floor == NULL` (`0x802538C4`)
+- Under a low ceiling (`nextPos[1] + 160 >= ceilHeight`), `perform_ground_quarter_step` returns `GROUND_STEP_HIT_WALL_STOP_QSTEPS` rather than `LEFT_GROUND`, allowing `act_crawling` and `common_slide_action` to call `align_with_floor(m)` without updating `header.gfx.pos[1]`. (Draft proof `C5` was retracted as `R8`.)
+- Controller-only splits on rotating/tilting TTC objects reach up to `-10,471.2u` (`GAP = +10,458.2`, live floor, 0 damage on Slot 7) and `-12,561.0u` (`Slot 44`), while `9` `macro_ttc_push_block` objects extend `237u` past `|z| = 2254` into OOB.
+- Across `>10B` targeted Crack #2 frames, `0` runs have combined an `align_with_floor` split (`>= 500`) with a next-frame `floor == NULL`. Formally proving 3D mesh disjointness between all low-ceiling pinch sites and 1-frame-reachable OOB states remains open.
 
-### Question to Settle
-Does there exist a controller-only sequence on a moving clock (`Slow`, `Fast`, or `Random`) that triggers `align_with_floor` with `header.gfx.pos[1] - m->pos[1] >= 500` on frame `t` and lands outside `(-2253, +2254)^2` (or below `y = -8269`) with `find_floor == NULL` on frame `t + 1` (e.g., via an OOB-penetrating push block or corner exit), OR can the set of ceiling-pinch geometries be formally proved disjoint from all 1-frame-reachable OOB states?
+### #2B — `align_with_floor` + Heave-Ho `ACT_GRABBED` (`0x8025F814`, Non-BLJ / Non-OOB)
+- `act_grabbed()` unconditionally executes `vec3f_copy(m->pos, m->marioObj->header.gfx.pos)` when `bhvHeaveHo` (TTC Slot 78) throws Mario, preserving prior `header.gfx.pos` via an empty `case 1:` in `bhvHeaveHoThrowMario` (`0x802B13B4`).
+- Live-verified placed interior upwarp in TTC: **`+5,169.0u`** single-frame (`-19 → +5,150`) with zero BLJ and zero `floor == NULL`.
+- **Controller-only reachability in TTC & WDW:** Geometrically blocked for `align_with_floor` (TTC Heave-Ho's absolute theoretical reach including `10u/f` turn overshoot + `157u` combined hitbox is `1,263.9u`; `0` static `[ceil-160, ceil]` overhangs and `0` dynamic gaps exist inside the disc, and `Slot 50` Spinner lies `≥ 1,455.0u` away). Outside TTC, WDW's `update_water_pitch` (`+60u`) + swimming Heave-Ho grab *is* 100% controller-only reachable (`+152.1u` live). Neither applies to the 2013 bottom-zone TTC clip.

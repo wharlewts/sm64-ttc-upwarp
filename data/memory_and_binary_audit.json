@@ -3,19 +3,74 @@
   "updated_utc": "2026-12-26",
   "whole_rom_store_audit": {
     "target_set_p_full": [
-      { "name": "T_MARIO_STATE_FULL", "range": ["0x80339E00", "0x80339EC7"], "authorized_writers": 1107, "unauthorized_ttc_writers": 0 },
-      { "name": "T_MARIO_OBJECT_PTR", "range": ["0x8035FDE8", "0x8035FDEB"], "authorized_writers": 2, "unauthorized_ttc_writers": 0 },
-      { "name": "T_MARIO_PLATFORM_PTR", "range": ["0x8032FED4", "0x8032FED7"], "authorized_writers": 3, "unauthorized_ttc_writers": 0 },
-      { "name": "T_CODE_MAIN_TEXT", "range": ["0x80246000", "0x8032C61F"], "authorized_writers": 0, "unauthorized_ttc_writers": 0 },
-      { "name": "T_CODE_ENGINE_TEXT", "range": ["0x80378800", "0x80385F8F"], "authorized_writers": 0, "unauthorized_ttc_writers": 0 },
+      {
+        "name": "T_MARIO_STATE_FULL",
+        "range": [
+          "0x80339E00",
+          "0x80339EC7"
+        ],
+        "authorized_writers": 1107,
+        "unauthorized_ttc_writers": 0
+      },
+      {
+        "name": "T_MARIO_OBJECT_PTR",
+        "range": [
+          "0x8035FDE8",
+          "0x8035FDEB"
+        ],
+        "authorized_writers": 2,
+        "unauthorized_ttc_writers": 0
+      },
+      {
+        "name": "T_MARIO_PLATFORM_PTR",
+        "range": [
+          "0x8032FED4",
+          "0x8032FED7"
+        ],
+        "authorized_writers": 3,
+        "unauthorized_ttc_writers": 0
+      },
+      {
+        "name": "T_CODE_MAIN_TEXT",
+        "range": [
+          "0x80246000",
+          "0x8032C61F"
+        ],
+        "authorized_writers": 0,
+        "unauthorized_ttc_writers": 0
+      },
+      {
+        "name": "T_CODE_ENGINE_TEXT",
+        "range": [
+          "0x80378800",
+          "0x80385F8F"
+        ],
+        "authorized_writers": 0,
+        "unauthorized_ttc_writers": 0
+      },
       {
         "name": "T_THREAD_STACKS",
         "ranges": [
-          ["0x80200A00", "0x802011FF"],
-          ["0x80201200", "0x802031FF"],
-          ["0x80203200", "0x802051FF"],
-          ["0x80205200", "0x802071FF"],
-          ["0x80364CB0", "0x80365CAF"]
+          [
+            "0x80200A00",
+            "0x802011FF"
+          ],
+          [
+            "0x80201200",
+            "0x802031FF"
+          ],
+          [
+            "0x80203200",
+            "0x802051FF"
+          ],
+          [
+            "0x80205200",
+            "0x802071FF"
+          ],
+          [
+            "0x80364CB0",
+            "0x80365CAF"
+          ]
         ],
         "authorized_writers": 16406,
         "unauthorized_ttc_writers": 0
@@ -58,14 +113,20 @@
       {
         "id": "OOB-2A",
         "symbol": "gCurrAudioFrameDmaIoMesgBufs[64]",
-        "range": ["0x80226000", "0x802264FF"],
+        "range": [
+          "0x80226000",
+          "0x802264FF"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Exact lcm(20, 16) = 80 alignment against adjacent sSampleDmas[96] (0x80226538..0x80226B37, 96 x 0x10 = 0x600 B) proves even theoretical 20-note credits overflow yields only KUSEG values or audio-region pointers, with zero path to P_FULL or stacks."
       },
       {
         "id": "OOB-2B",
         "symbol": "sSampleDmas[96]",
-        "range": ["0x80226538", "0x80226B37"],
+        "range": [
+          "0x80226538",
+          "0x80226B37"
+        ],
         "entry_count": 96,
         "entry_size_bytes": 16,
         "triggerable_in_ttc": false,
@@ -74,71 +135,119 @@
       {
         "id": "OOB-3",
         "symbol": "sTextLabels[52]",
-        "range": ["0x8035FFB0", "0x8036007F"],
+        "range": [
+          "0x8035FFB0",
+          "0x8036007F"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Debug text toggles are dead code (0 callers); max labels per frame <= 15 < 52; unconditionally reset to 0 in render_text_labels()."
       },
       {
         "id": "OOB-4",
         "symbol": "gSaveBuffer",
-        "range": ["0x80207B00", "0x80207CFF"],
+        "range": [
+          "0x80207B00",
+          "0x80207CFF"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Cannon unlock off-by-one stays strictly inside gSaveBuffer.files[0..3][0], touching zero pointers; TTC has no Bob-omb Buddy."
       },
       {
         "id": "OOB-5",
         "symbol": "gMatStack[32] / gMatStackFixed[32]",
-        "range": ["0x8033A778", "0x8033AFF7"],
+        "range": [
+          "0x8033A778",
+          "0x8033AFF7"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Max static geo nesting depth across entire ROM is 14 < 32 (TTC < 8)."
       },
       {
         "id": "OOB-6",
         "symbol": "gProfilerFrameData[2]",
-        "range": ["0x8033B020", "0x8033B1AF"],
+        "range": [
+          "0x8033B020",
+          "0x8033B1AF"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Indices toggle via ^= 1 and counts are C-guarded."
       },
       {
         "id": "OOB-7",
         "symbol": "sSegmentTable[32]",
-        "range": ["0x8033A090", "0x8033A10F"],
+        "range": [
+          "0x8033A090",
+          "0x8033A10F"
+        ],
         "triggerable_in_ttc": false,
         "notes": "All 6 callers pass segment IDs in 0..24 < 32."
       },
       {
         "id": "OOB-8",
         "symbol": "gControllers[3]",
-        "range": ["0x80339C20", "0x80339C77"],
+        "range": [
+          "0x80339C20",
+          "0x80339C77"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Loops cap at cont < 2 (max EA 0x80339C57, 425 B below gMarioStates[0])."
       },
       {
         "id": "OOB-9",
         "symbol": "gDoorAdjacentRooms[60][2]",
-        "range": ["0x8035FE68", "0x8035FEDF"],
+        "range": [
+          "0x8035FE68",
+          "0x8035FEDF"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Explicitly bounds-checked > 0 && < 60."
       },
       {
         "id": "OOB-10",
         "symbol": "sTransitionColorFadeCount[4] / sTransitionTextureFadeCount[2]",
-        "range": ["0x8032FF60", "0x8032FF65"],
+        "range": [
+          "0x8032FF60",
+          "0x8032FF65"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Sole ROM callsite passes compile-time constant fadeTimer = 0."
       },
       {
         "id": "OOB-11",
         "symbol": "gGeoLayoutStack[16] / gCurGraphNodeList[32] / vertexData[600]",
-        "range": ["0x8038BCB8", "0x8038BD77"],
+        "range": [
+          "0x8038BCB8",
+          "0x8038BD77"
+        ],
         "triggerable_in_ttc": false,
         "notes": "Max ROM geo depth 14 < 16; max ROM collision mesh vertices 154 (462 s16s < 600)."
       }
     ],
     "refined_inv07_audio_regions": [
-      { "name": "R_AUDIO_HEAP", "range": ["0x801CE000", "0x801FF1FF"], "disjoint_from_p_full_and_stacks": true },
-      { "name": "R_AUDIO_GLOBALS", "range": ["0x802211A0", "0x80226EBF"], "disjoint_from_p_full_and_stacks": true },
-      { "name": "sSoundBanks", "range": ["0x80360C48", "0x80363807"], "disjoint_from_p_full_and_stacks": true }
+      {
+        "name": "R_AUDIO_HEAP",
+        "range": [
+          "0x801CE000",
+          "0x801FF1FF"
+        ],
+        "disjoint_from_p_full_and_stacks": true
+      },
+      {
+        "name": "R_AUDIO_GLOBALS",
+        "range": [
+          "0x802211A0",
+          "0x80226EBF"
+        ],
+        "disjoint_from_p_full_and_stacks": true
+      },
+      {
+        "name": "sSoundBanks",
+        "range": [
+          "0x80360C48",
+          "0x80363807"
+        ],
+        "disjoint_from_p_full_and_stacks": true
+      }
     ]
   },
   "mario_field_write_census": {
@@ -155,12 +264,42 @@
   },
   "threads_fpu_and_races_audit": {
     "threads_audited": [
-      { "name": "viMgrThread", "priority": 254, "user_cop1_insns": 18, "preempts_game_loop": true },
-      { "name": "piMgrThread", "priority": 150, "user_cop1_insns": 0, "preempts_game_loop": true },
-      { "name": "gMainThread", "priority": 100, "user_cop1_insns_normal": 0, "user_cop1_insns_nmi": 75, "preempts_game_loop": true },
-      { "name": "gSoundThread", "priority": 20, "user_cop1_insns": 1008, "preempts_game_loop": true },
-      { "name": "gGameLoopThread", "priority": 10, "preempts_game_loop": false },
-      { "name": "gIdleThread", "priority": 0, "user_cop1_insns": 0, "preempts_game_loop": false }
+      {
+        "name": "viMgrThread",
+        "priority": 254,
+        "user_cop1_insns": 18,
+        "preempts_game_loop": true
+      },
+      {
+        "name": "piMgrThread",
+        "priority": 150,
+        "user_cop1_insns": 0,
+        "preempts_game_loop": true
+      },
+      {
+        "name": "gMainThread",
+        "priority": 100,
+        "user_cop1_insns_normal": 0,
+        "user_cop1_insns_nmi": 75,
+        "preempts_game_loop": true
+      },
+      {
+        "name": "gSoundThread",
+        "priority": 20,
+        "user_cop1_insns": 1008,
+        "preempts_game_loop": true
+      },
+      {
+        "name": "gGameLoopThread",
+        "priority": 10,
+        "preempts_game_loop": false
+      },
+      {
+        "name": "gIdleThread",
+        "priority": 0,
+        "user_cop1_insns": 0,
+        "preempts_game_loop": false
+      }
     ],
     "status_fr_always_zero": true,
     "total_ctc1_sites_in_rom": 399,
@@ -183,7 +322,12 @@
     "mario_state_fields_reset_before_frame1": 35,
     "mario_state_fields_unreset_in_init_mario": 25,
     "body_state_fields_total": 11,
-    "body_state_fields_surviving_entry": ["grabPos", "torsoAngle", "headAngle", "heldObjLastPosition"],
+    "body_state_fields_surviving_entry": [
+      "grabPos",
+      "torsoAngle",
+      "headAngle",
+      "heldObjLastPosition"
+    ],
     "ttc_initial_objects": 120,
     "ttc_active_objects_frame1": 122,
     "ttc_free_object_slots_frame1": 118,
@@ -195,5 +339,75 @@
     "jp_gMarioPlatform_bug_present": true,
     "jp_gMarioPlatform_reachable_from_power_on": false,
     "castle_area2_painting_static_frames": 74
+  },
+  "cross_course_ram_closures": [
+    {
+      "address": "0x8038BE24",
+      "symbol": "sRegister",
+      "source_location": "src/engine/level_script.c:55",
+      "section_offset": "level_script.o(.bss + 0x84)",
+      "type": "static s32",
+      "size_bytes": 4,
+      "read_by_ttc_physics": false,
+      "disjoint_from_p_full": true,
+      "smt_proof_id": "C4_cross_course_0x8038be24_0x803319ec_closure",
+      "notes": "Level-script command return register; never read by Mario physics or TTC object behaviors."
+    },
+    {
+      "address": "0x803319EC",
+      "symbol": "sTTCSpinnerSpeeds[2..3]",
+      "source_location": "src/game/behaviors/ttc_spinner.inc.c:9-14",
+      "section_offset": "obj_behaviors_2.o(.data + 0x2bc)",
+      "type": "static s16[4] ({200, 600, 200, 0})",
+      "size_bytes": 8,
+      "binary_stores_targeting_range": 0,
+      "read_by_ttc_physics": true,
+      "writable_in_vanilla_rom": false,
+      "disjoint_from_p_full": true,
+      "smt_proof_id": "C4_cross_course_0x8038be24_0x803319ec_closure",
+      "notes": "Read-only constant speed table ({200, 600, 200, 0}, JP ELF bytes 00c8 0258 00c8 0000) at [0x803319E8..0x803319EF]; 0 store instructions across all 37,419 binary stores in sm64.jp.elf write to this table. Disjoint from P_FULL and JP gObjectPool [0x8033C118, 0x8035FB17]."
+    }
+  ],
+  "core_c_source_audit": {
+    "core_sm64_jp_chunks_audited": 51,
+    "core_sm64_jp_chunks_total": 51,
+    "direct_header_gfx_pos_to_mario_pos_consumers_in_entire_rom": 2,
+    "direct_consumers": [
+      {
+        "id": "C1_FLOOR_NULL",
+        "function": "update_mario_geometry_inputs",
+        "jp_va": "0x802538C4",
+        "trigger": "m->floor == NULL (all 35 levels)",
+        "controller_only_reachable": true
+      },
+      {
+        "id": "C2_ACT_GRABBED",
+        "function": "act_grabbed",
+        "jp_va": "0x8025F814",
+        "trigger": "INT_SUBTYPE_GRABS_MARIO throw (Heave-Ho preserves prior header.gfx.pos via empty case 1; Chuckya/King Bob-omb overwrite on f=0 but act as frustum-culled render-matrix consumers via geo_update_held_mario_pos 0x802A6938)",
+        "live_verified_interior_upwarp_ttc_placed": 5169.0,
+        "ttc_heave_ho_align_with_floor_reachability": "geometrically_blocked (max theoretical reach 1263.9u; 0 static overhangs and 0 dynamic gaps inside disc; Slot 50 at >= 1455.0u)",
+        "wdw_water_pitch_heave_ho_controller_only_reachable": true,
+        "wdw_water_pitch_heave_ho_live_dy": 152.1
+      }
+    ],
+    "align_with_floor_call_sites_audited": 3,
+    "align_with_floor_low_ceiling_desync_confirmed": true,
+    "align_with_floor_note": "Low ceilings (nextPos[1] + 160 >= ceilHeight) return GROUND_STEP_HIT_WALL_STOP_QSTEPS rather than LEFT_GROUND, allowing align_with_floor() to produce >100u G_y - P_y splits (live-verified controller-only up to -10,471.2u live-floor / -12,561.0u on rotating TTC objects). Draft proof C5 was retracted after red-team refutation; Crack #2 remains open."
+  },
+  "ttc_pool_and_pointer_audit": {
+    "surface_pool_capacity_jp": 2300,
+    "surface_node_pool_capacity_jp": 7000,
+    "object_pool_capacity_jp": 240,
+    "static_surfaces_ttc": 1150,
+    "static_surface_nodes_ttc": 3504,
+    "bron_kerbosch_max_dynamic_tris_all_r3": 174,
+    "exact_max_ttc_surfaces_all_4_clocks": 1324,
+    "exact_max_ttc_surface_nodes_all_4_clocks": 3948,
+    "surface_pool_overflow_possible_in_ttc": false,
+    "object_pool_overflow_possible_in_ttc": false,
+    "gMarioPlatform_stale_pointer_inside_or_entering_ttc": false,
+    "gMarioPlatform_stale_pointer_exiting_ttc_positive_control": true,
+    "full_4mb_rdram_cross_course_diff_pos_y_vectors": 0
   }
 }

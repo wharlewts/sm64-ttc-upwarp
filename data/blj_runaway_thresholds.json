@@ -15,7 +15,7 @@
       "notes": "Across all 58 dynamic TTC objects and all 4 clocks, only Slot 69 (Lower Elevator, Fast clock, F0 = -2,000) and Slot 68 (Upper Elevator, Fast clock, F0 = -3,000) entered runaway in the automated census; separately, Top Thwomp (Slot 116, Stopped clock) enters runaway + wraparound upwarp at placed F0 = -4,000."
     },
     "normal_landing_peaks": {
-      "inward_facing_peak_abs_speed": 10213.76,
+      "inward_facing_peak_abs_speed": 10905.5,
       "outward_oob_cone_peak_abs_speed": 1117.16,
       "outward_cone_yaw_range_s16": [
         8192,
@@ -23,8 +23,93 @@
       ],
       "geometric_gap_explanation": "Across all 4 clocks, normal-landing BLJs reach up to 10,213.8 (full unmodified ROM; 10,421.6 fine-tuned) via a ceiling-pin on Slot 42 (Clock 2, y=-2811) before quarter-stepping across the shaft onto (-744.8, -2662.0, 2017.0), still >3x below s16 wraparound (32,768). On rising Lower Elevator (Slot 69, Clock 1), normal-landing chains reach 1,998.4 (1.6u below the -2,000 outward runaway cliff) and 1,117.2 inside the outward OOB yaw cone [8192..34816]. Legal ACT_WALKING OOB-pinned yaw steering (+-2048/f while preserving negative forwardVel) was verified live in ROM across 152 degrees and searched over ~2.0M steered trajectories with 0 runaway handoffs.",
       "slot42_clock2_tuned_peak_abs_speed": 10421.6,
-      "slot6_clock1_full_rom_peak_abs_speed": 5633.9,
-      "rising_slot69_peak_abs_speed": 1998.37
+      "slot6_clock1_full_rom_peak_abs_speed": 6056.98,
+      "rising_slot69_peak_abs_speed": 1998.37,
+      "slot42_clock2_full_rom_peak_abs_speed": 10905.5,
+      "slot42_clock2_theoretical_ray_cap": 10977.0,
+      "slot6_clock0_full_rom_peak_abs_speed": 6178.01,
+      "slot30_clock3_full_rom_peak_abs_speed": 6017.5,
+      "slot8_to_slot68_clock0_real_cull_handoff": 2880.45,
+      "slot8_to_slot68_clock2_real_cull_handoff": 2864.7,
+      "global_ttc_convex_hull_diameter": 7043.4862,
+      "global_non_rising_ceiling_pin_bound_strict": 28373.94,
+      "global_non_rising_ceiling_pin_bound_with_533u_wall_push": 30306.16,
+      "global_non_rising_final_jump_and_pedro_bound": 68189.0,
+      "smt_proof_id": "C10_global_ttc_diameter_below_s16_wrap"
+    },
+    "oob_surviving_objects_complete_inventory": {
+      "count": 8,
+      "unbounded_runaway_objects": [
+        {
+          "slot": 69,
+          "behavior": "bhvTTCElevator",
+          "oCollisionDistance": 400.0,
+          "f_min_pb1": 850.0,
+          "f_min_pb0": 1325.0,
+          "clocks": [
+            1
+          ]
+        },
+        {
+          "slot": 68,
+          "behavior": "bhvTTCElevator",
+          "oCollisionDistance": 400.0,
+          "f_min_pb1": 1175.0,
+          "f_min_pb0": 1650.0,
+          "clocks": [
+            1
+          ]
+        },
+        {
+          "slot": 116,
+          "behavior": "bhvThwomp",
+          "oCollisionDistance": 1000.0,
+          "f_min_pb1": 2075.0,
+          "f_min_pb0": 2300.0,
+          "clocks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot": 36,
+          "behavior": "bhvTTCPitBlock",
+          "oCollisionDistance": 350.0,
+          "f_min_pb1": 2800.0,
+          "f_min_pb0": 3200.0,
+          "clocks": [
+            0,
+            1,
+            2
+          ],
+          "live_peak_slow": 5909057.0,
+          "live_peak_fast": 1838038.9
+        }
+      ],
+      "multi_jump_oob_multiplier_objects": [
+        {
+          "slots": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "behavior": "bhvTTCPendulum",
+          "oCollisionDistance": 1500.0,
+          "f_min": 2000.0,
+          "consecutive_oob_bljs": "4-5 (5.06x-7.59x)",
+          "live_witness_slot8": "-8000 -> -60738.8",
+          "clocks": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_engine_cause": "platform_displacement.c:122-123 never adds oVelY to Mario Y for any dynamic platform; any floor rising > +7.5u/f satisfies ny <= m->floorHeight on OOB quarter-step 0 (AIR_STEP_LANDED).",
+      "normal_landing_reachability_status": "0 legal normal-landing (|f0| <= 32) runaways across 1,010,751,360,823 cumulative frames. Notably, Slot 8 Pendulum DOES execute a genuine real-culled cross-shaft handoff onto Slot 68 (2,880.45 Slow / 2,864.70 Random, including 2,326.29 inside Slot 68's runaway speed band), but on Fast Clock 1 (+10 u/f) Slot 8 (period 96f) and Slot 68 (period 120f) are phase-locked modulo lcm(96,120)=480, leaving Slot 68 21.6u above Mario's landing ceiling (forcing ACT_LEDGE_GRAB at fv=-1189.37)."
     }
   },
   "exact_threshold_cliffs": [
