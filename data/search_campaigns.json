@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "updated_utc": "2026-12-26",
   "totals": {
-    "completed_campaigns": 11,
-    "in_progress_campaigns": 2,
-    "completed_runs": 37780849,
-    "completed_frames": 556807987,
-    "in_progress_runs": 8944868,
-    "in_progress_frames": 267610407,
+    "completed_campaigns": 17,
+    "in_progress_campaigns": 0,
+    "completed_runs": 758515403,
+    "completed_frames": 25821766383,
+    "in_progress_runs": 0,
+    "in_progress_frames": 0,
     "controller_only_upwarps": 0
   },
   "campaigns": [
@@ -16,7 +16,9 @@
       "name": "Upper Elevator (Slot 68) Normal-Landing BLJ Assault",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [1],
+      "clocks": [
+        1
+      ],
       "target_scope": "Slot 68 bhvTTCElevator (Fast clock, 100% pause-buffered BLJ chains)",
       "start_constraints": "Normal landing speeds on/near Slot 68",
       "runs": 4954200,
@@ -34,7 +36,9 @@
       "name": "Lower Elevator (Slot 69) Normal-Landing BLJ Assault",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [1],
+      "clocks": [
+        1
+      ],
       "target_scope": "Slot 69 bhvTTCElevator (Fast clock, 100% pause-buffered BLJ chains)",
       "start_constraints": "Normal landing speeds on/near Slot 69",
       "runs": 5079800,
@@ -42,7 +46,7 @@
       "upwarp_hits": 0,
       "metrics": {
         "peak_abs_speed": 4544.47,
-        "peak_rising_speed": 718.60,
+        "peak_rising_speed": 718.6,
         "runaways_gt_20k": 0,
         "unusable_starts": 953735
       }
@@ -52,7 +56,10 @@
       "name": "Pit Block (Slot 71) & Top Thwomp (Slot 116) Normal-Landing BLJ Assault",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [1, 3],
+      "clocks": [
+        1,
+        3
+      ],
       "target_scope": "Slot 71 bhvTTCPitBlock (Fast clock: 10,070,400 runs / 58,033,595 frames) and Slot 116 bhvThwomp (Stopped clock: 4,135,600 runs / 62,954,950 frames)",
       "start_constraints": "Normal landing speeds on/near Slots 71 and 116",
       "runs": 14206000,
@@ -71,7 +78,10 @@
       "name": "10-Slot Rising/Rotating Platform Cluster BLJ Assault",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [0, 1],
+      "clocks": [
+        0,
+        1
+      ],
       "target_scope": "Slots 68, 69, 71, 116, 41, 42, 1, 2, 4, 5 across Slow (4,381,000 runs / 63,024,174 frames) and Fast (4,640,400 runs / 62,631,663 frames)",
       "start_constraints": "Normal landing speeds across 450u neighborhoods",
       "runs": 9021400,
@@ -90,7 +100,12 @@
       "name": "Direct Full-ROM Replay of All 17 Natural-Landing Candidate Objects",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "All 17 dynamic objects that showed natural-landing BLJ chains in geometric pre-screens",
       "start_constraints": "Normal landing speed (|F0| <= 32)",
       "runs": 23328,
@@ -108,7 +123,10 @@
       "name": "Wave 2 Placed-Speed Runaway Threshold Map",
       "status": "completed",
       "category": "blj_threshold_map",
-      "clocks": [0, 1],
+      "clocks": [
+        0,
+        1
+      ],
       "target_scope": "Slots 68, 69, 4, 42 across F0 in [-25 .. -5,000] and 64 yaws",
       "start_constraints": "Mixed: normal landing F0 = -25 plus placed speeds F0 in [-500 .. -5,000] to locate exact runaway cliffs",
       "runs": 86784,
@@ -128,7 +146,9 @@
       "name": "Wave 3 Outward OOB Cone Basin Sniper",
       "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [1],
+      "clocks": [
+        1
+      ],
       "target_scope": "Normal landings east of Slots 68 and 69 aimed directly into outward OOB yaw cone [8192..34816]",
       "start_constraints": "Normal landing speeds |F0| <= 32",
       "runs": 40715,
@@ -146,7 +166,10 @@
       "name": "2013 Clip Route Assault (Bottom Spinner Slot 46, Slow & Stopped Clocks)",
       "status": "completed",
       "category": "vod_clip_route",
-      "clocks": [0, 3],
+      "clocks": [
+        0,
+        3
+      ],
       "target_scope": "Bottom yellow spinner Slot 46 across Slow (685,652 runs / 30,854,299 frames) and Stopped (688,886 runs / 30,999,870 frames)",
       "start_constraints": "HUD-matched health = 0x0500 (< 8 wedges), coins = 4, lives = 7, stars = 60, 8 standing/diving/slide action modes",
       "runs": 1374538,
@@ -165,7 +188,12 @@
       "name": "align_with_floor Height-Gap to OOB Assault (All 4 Clocks)",
       "status": "completed",
       "category": "height_gap_oob",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "Known align_with_floor split zones (spawn_clock2_gap_4976, standing_clock0_gap_8647, top_thwomp_edge) and outer walls",
       "start_constraints": "Controller-only inputs targeting gap >= 500 followed by next-frame floor == NULL",
       "runs": 975367,
@@ -175,7 +203,7 @@
         "gap_ge_500_hits": 7,
         "combo_gap_then_null_hits": 0,
         "max_gap_clk0": 907.0,
-        "max_gap_clk1": 4597.60,
+        "max_gap_clk1": 4597.6,
         "max_gap_clk2": 4548.25,
         "max_gap_clk3": 0.0,
         "max_1f_dy": 225.04
@@ -186,7 +214,12 @@
       "name": "Positive-Speed Sign-Flip Assault (-F -> +F -> ACT_JUMP)",
       "status": "completed",
       "category": "positive_speed_signflip",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "12 TTC wall and SURFACE_VERY_SLIPPERY spindle spots",
       "start_constraints": "Placed negative BLJ speeds F0 in {-2,718, -4,544, -15,000} attempting wall bonk / slide conversion into vel[1] > +100",
       "runs": 1062604,
@@ -205,7 +238,12 @@
       "name": "OOB-Penetrating Push Blocks & z = 2218 Boundary Assault",
       "status": "completed",
       "category": "height_gap_oob",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "All OOB-penetrating macro_ttc_push_block instances (extending 237u past |z| = 2254) plus z = 2218.3 bottom edge",
       "start_constraints": "Controller-only sequences around retracting push blocks across all 4 clocks",
       "runs": 956113,
@@ -221,50 +259,179 @@
     },
     {
       "id": "CAMP-LIVE-CRACK1",
-      "name": "Deep Frontier Search — Open Crack #1 (All-58-Object Census + Rising-Platform BLJ)",
-      "status": "in_progress",
+      "name": "Deep Frontier Search \u2014 Open Crack #1 (All-58-Object Census + Rising-Platform BLJ)",
+      "status": "completed",
       "category": "rising_platform_blj",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "Stage 1 census across all 58 dynamic TTC objects (clocks 0..3) followed by deep normal-landing outward BLJ chaining",
       "start_constraints": "Stage 1 placed-speed census (144,672 runs / 1,243,532 frames) + Stage 2 normal-landing chains",
-      "runs": 5630224,
-      "frames": 148536872,
+      "runs": 19960449,
+      "frames": 531926093,
       "upwarp_hits": 0,
       "metrics": {
         "stage1_census_runs": 144672,
         "stage1_census_frames": 1243532,
         "stage1_runaway_objects_found": 2,
         "stage1_runaway_slots": [
-          { "clock": 1, "slot": 69, "min_f0": -2000.0, "max_spd": 258887.5 },
-          { "clock": 1, "slot": 68, "min_f0": -3000.0, "max_spd": 574351872.0 }
+          {
+            "clock": 1,
+            "slot": 69,
+            "min_f0": -2000.0,
+            "max_spd": 258887.5
+          },
+          {
+            "clock": 1,
+            "slot": 68,
+            "min_f0": -3000.0,
+            "max_spd": 574351872.0
+          }
         ],
-        "stage2_best_speed": 5091.5,
+        "stage2_best_speed": 5161.3,
         "stage2_runaways_gt_20k": 0,
-        "stage2_max_1f_dy_crouch_slide": 300.19
+        "stage2_max_1f_dy_crouch_slide": 312.1
       },
-      "notes": "Live checkpoint #003 snapshot. Single dy = 300.19 event was an ordinary ACT_CROUCH_SLIDE (0x04808459) quarter-step onto a higher floor at fv = -984.38, not a runaway or upwarp."
+      "notes": "Completed baseline full-ROM Crack #1 sweep (all 58 dynamic objects census + normal-landing BLJ frontier). All 24 dy>=300 events were horizontal ledge hops (dy 300.2..312.1), 0 runaways."
     },
     {
       "id": "CAMP-LIVE-CRACK2",
-      "name": "Deep Frontier Search — Open Crack #2 (align_with_floor Gap + OOB Push Blocks)",
-      "status": "in_progress",
+      "name": "Deep Frontier Search \u2014 Open Crack #2 (align_with_floor Gap + OOB Push Blocks)",
+      "status": "completed",
       "category": "height_gap_oob",
-      "clocks": [0, 1, 2, 3],
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
       "target_scope": "Targeted gap >= 250 branch fanout around OOB push blocks and near-OOB moving ceilings",
       "start_constraints": "Controller-only sequences with 32-way branch fanout whenever gap >= 250",
-      "runs": 3314644,
-      "frames": 119073535,
+      "runs": 11523673,
+      "frames": 413960071,
       "upwarp_hits": 0,
       "metrics": {
-        "live_floor_null_hits": 2929085,
-        "gaps_ge_250": 1015,
-        "branch_fanouts": 32480,
-        "max_gap": 6629.5,
-        "max_near_oob_gap": 6629.5,
+        "live_floor_null_hits": 10177579,
+        "gaps_ge_250": 3396,
+        "branch_fanouts": 108672,
+        "max_gap": 6708.5,
+        "max_near_oob_gap": 6708.5,
         "max_1f_dy": 306.6,
         "combo_gap_then_null_hits": 0
       },
-      "notes": "Live checkpoint #003 snapshot; campaign still running."
+      "notes": "Completed baseline full-ROM Crack #2 sweep. 0 upwarps."
+    },
+    {
+      "id": "CAMP-AMP-CRACK1-ROM",
+      "name": "Amplified Multi-Action Exact-ROM Crack #1 Sweep (BLJ + OOB-Pinned ACT_WALKING Yaw Steering)",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_scope": "All 58 dynamic TTC objects and static ledges across all 4 clocks, adding multi-action ACT_WALKING OOB-pinned yaw steering and Z-release ACT_JUMP wraparound triggers",
+      "start_constraints": "Strictly normal-landing speeds (|F0| <= 32.0); top speed/rising elites and all candidate hits replayed in full unmodified SM64 JP ROM",
+      "runs": 64437376,
+      "frames": 1334286763,
+      "upwarp_hits": 0,
+      "metrics": {
+        "steered_act_walking_trajectories": 1996172,
+        "best_full_rom_normal_landing_speed": 10213.76,
+        "best_tuned_slot42_speed": 10421.6,
+        "best_slot42_start_pos": [
+          1679.7,
+          -2811.0,
+          990.1
+        ],
+        "best_slot42_clock": 2,
+        "best_slot6_full_rom_speed": 5633.9,
+        "best_rising_slot69_speed": 1998.37,
+        "best_full_rom_1f_dy": 312.48
+      },
+      "notes": "Discovered and full-ROM-confirmed a new normal-landing ceiling-pin BLJ basin on Slot 42 (Clock 2, y=-2811) reaching 10,213.8 (10,421.6 fine-tuned) before quarter-stepping across the shaft onto (-744.8, -2662.0, 2017.0); still >3x below s16 wraparound (32,768). 0 confirmed upwarps."
+    },
+    {
+      "id": "CAMP-AMP-CRACK2-ROM",
+      "name": "Amplified Exact-ROM Crack #2 Sweep (align_with_floor Gap + Platform Displacement + OOB Push Blocks)",
+      "status": "completed",
+      "category": "height_gap_oob",
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_scope": "All 58 dynamic platforms, 9 OOB push-block zones, and steep/ceiling boundaries across all 4 clocks with 32-branch next-frame floor==NULL fanout",
+      "start_constraints": "Controller-only normal-speed action sequences across 8 starting action classes",
+      "runs": 27124736,
+      "frames": 873206992,
+      "upwarp_hits": 0,
+      "metrics": {
+        "live_floor_null_hits": 3503796,
+        "gaps_ge_250": 21564665,
+        "branch_fanouts": 690069280,
+        "max_gap": 14688.26,
+        "max_1f_dy": 238.76,
+        "combo_gap_then_null_upwarps": 0
+      },
+      "notes": "Corroborated by exhaustive source-level audit of all m->pos[1] and header.gfx.pos[1] writers in src/game/, confirming vanilla align_with_floor y-desync is bounded <= 100 (0 in practice after perform_ground_step re-sync at mario_step.c:339) and post-sync rotating-platform y-desync is bounded to tens of units."
+    },
+    {
+      "id": "CAMP-AMP-SURFACE-CRACK1",
+      "name": "Exact-Surface-Pool Accelerated Crack #1 Sweep (All 4 Clocks)",
+      "status": "completed",
+      "category": "rising_platform_blj",
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_scope": "Exported 300-frame real-ROM static + dynamic TTC surface pools across all 4 clocks (parity-gated against real ROM: 8,758/10,000 exact d=0.000 on non-steep-slope trajectories)",
+      "start_constraints": "Normal-landing speeds (|F0| <= 32.0) across all dynamic platforms with BLJ + ACT_WALKING yaw steering",
+      "runs": 298844160,
+      "frames": 12548565408,
+      "upwarp_hits": 0,
+      "metrics": {
+        "parity_gate_cases": 10000,
+        "parity_gate_exact_lt_0_01": 8758,
+        "best_abs_speed": 3280.03,
+        "best_rising_speed": 1007.7,
+        "best_1f_dy": 233.8,
+        "candidate_hits_requiring_rom_replay": 0
+      }
+    },
+    {
+      "id": "CAMP-AMP-SURFACE-CRACK2",
+      "name": "Exact-Surface-Pool Accelerated Crack #2 Sweep (All 4 Clocks, 100% Candidate Full-ROM Verified)",
+      "status": "completed",
+      "category": "height_gap_oob",
+      "clocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_scope": "Exported 300-frame real-ROM static + dynamic TTC surface pools across all 4 clocks targeting height-gap >= 250 + floor==NULL + gfx_y desync",
+      "start_constraints": "Normal-speed trajectories across all dynamic platforms; all 62 raw candidate hits replayed in full unmodified SM64 JP ROM",
+      "runs": 298844160,
+      "frames": 9563013069,
+      "upwarp_hits": 0,
+      "metrics": {
+        "live_floor_null_hits": 290984219,
+        "gaps_ge_250": 6555913603,
+        "raw_candidate_hits": 62,
+        "candidates_full_rom_verified": 62,
+        "full_rom_verified_max_1f_dy": 115.89,
+        "full_rom_verified_max_gfx_desync": 0.0,
+        "confirmed_upwarps": 0
+      }
     }
   ]
 }
