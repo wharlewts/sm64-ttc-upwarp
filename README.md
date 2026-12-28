@@ -25,6 +25,12 @@ There is no emulator code, search harness, copyrighted ROM data, or game source 
 4. **Speculative / Inferential Hardware Causation:**
    - Because no original `.m64` or RAM dump survives from the 2013 recording, physical causation is strictly inferential rather than deductively proved. Intermittent RDRAM variable retention time (VRT) / `+3.3V` rail droop (`1 → 0` polarity) and VR4300i D-cache line 484 6T SRAM SEU rank ahead of external RDRAM sea-level cosmic-ray SEU.
 
+## Slot 46 replay checkpoints
+
+Two fixed signed-byte P1 TAS replays reached the bottom spinner from power-on with an erased save in both RattleN64 and Mupen64Plus. The stopped-clock movie held Y = −4207 for 50 observed polls. The slow-clock movie maintained spinner contact for 22 polls. **Neither movie reproduced the upwarp.** Retail controller feasibility remains unverified.
+
+See [checkpoint data](data/replay_checkpoints.json) and [measurement, attribution and limits](docs/data-format.md#jp-power-on-replay-checkpoints). The replay counts are separate from campaign frame totals.
+
 ## Verify the 32 SMT-LIB 2.6 proofs
 
 You can check every `.smt2` file against `proofs/smt2/EXPECTED_RESULTS.json` using `z3`, `bitwuzla`, or `cvc5`:
@@ -39,8 +45,8 @@ done
 ## What is in this repo
 
 - `proofs/smt2/` — **32** standalone SMT-LIB 2.6 (`QF_BV` / `QF_BVFP`) proofs and `EXPECTED_RESULTS.json`.
-- `schemas/` — JSON Schema Draft 2020-12 definitions for claims, counterexamples, search campaigns, and proof entries.
-- `data/` — Normalized JSON datasets (`target_rom.json`, `claims_ledger.json`, `counterexamples.json`, `search_campaigns.json`, `blj_runaway_thresholds.json`, `memory_and_binary_audit.json`, `geometry_and_objects.json`, `vod_constraints.json`).
+- `schemas/` — JSON Schema Draft 2020-12 definitions for claims, counterexamples, search campaigns, replay checkpoints, and proof entries.
+- `data/` — Normalized JSON datasets (`target_rom.json`, `claims_ledger.json`, `counterexamples.json`, `search_campaigns.json`, `blj_runaway_thresholds.json`, `memory_and_binary_audit.json`, `geometry_and_objects.json`, `vod_constraints.json`, `replay_checkpoints.json`).
 - `docs/` — Format guide (`docs/data-format.md`), methodology (`docs/methodology.md`), and open problems (`docs/open-problems.md`).
 
 ## License

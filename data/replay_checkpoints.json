@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-28",
+  "rom_sha256": "9cf7a80db321b07a8d461fe536c02c87b7412433953891cdec9191bfad2db317",
+  "source": {
+    "publication": "https://tasvideos.org/4490M",
+    "additional_file_id": 12639,
+    "source_movie_sha256": "e495482beaae4e81aa5340384739ecd83aa1eedc9cf26612626c2e27d5dca8f7",
+    "leading_neutral_polls": 1,
+    "copied_source_polls": 5522,
+    "tail_start_poll": 5523
+  },
+  "scope": {
+    "start": "power_on",
+    "save": "erased",
+    "input": "fixed_signed_byte_p1_m64_v3",
+    "retail_controller_feasibility": "unverified",
+    "evidence": "model_contact_only",
+    "level": 14,
+    "slot": 46,
+    "slot_address": "0x80342e58",
+    "center_xyz": [
+      1102,
+      -4233,
+      1682
+    ],
+    "target_y_bits": "0xc5837800",
+    "idle_action": "0x0c400201",
+    "boots_per_backend": 2,
+    "matched_fields": "observed_p1_gameplay_fields",
+    "jp_backing_timer_delta": -1
+  },
+  "jp_probe_sha256": "6846bd3f3879c5fea44a71d185f8403dc4e7289fc52cf8832918a13c61ed34ee",
+  "mupen_observer_sha256": "e5571dee810c35c7c743cbbcb5b56b391d910bf65d6185f0c3eef4760afced0b",
+  "replays": [
+    {
+      "id": "stop-exact",
+      "clock_speed": 3,
+      "polls": 6141,
+      "movie_sha256": "5bc352ec4db4e09864d93abef97b16cf6acc4d2c20fb618c36929666ab63e1d3",
+      "p1_sha256": "9080603f93e7310da6f8b9ebe735c9a7dcf8255547c4635d401c24be02490b53",
+      "polls_outside_axis_80": 1919,
+      "max_abs_axis": 128,
+      "ttc_first_poll": 5924,
+      "contact_polls": [
+        6088,
+        6140
+      ],
+      "contact_count": 53,
+      "exact_y_polls": [
+        6091,
+        6140
+      ],
+      "exact_y_idle_polls": [
+        6121,
+        6140
+      ],
+      "pitch_first": 0,
+      "pitch_step": 0,
+      "pitch_last": 0,
+      "final_position_bits": [
+        "0x447dc9b7",
+        "0xc5837800",
+        "0x44cc30e2"
+      ],
+      "final_action": "0x0c400201",
+      "final_camera_yaw": 29427,
+      "max_ttc_rise_per_poll": 69.0,
+      "jp_steps": 6177778989,
+      "jp_contact_vi": [
+        19506,
+        19770
+      ],
+      "jp_trace_sha256": "be6c851b552698862e8643a824b575365893d3a677c5713f74e59f94c417eaa5",
+      "jp_events_sha256": "c19c13d89c6634b6a96eb7b25994bf42470eb8a7e9490a4f626dd5ca1dd559be",
+      "mupen_trace_sha256": "cbba3212b5969b9d92e35881ac5f58d6dee193a2e20f008fca4a46218049faf8"
+    },
+    {
+      "id": "slow-contact",
+      "clock_speed": 0,
+      "polls": 6041,
+      "movie_sha256": "ce54babd86843325fc3326d1419b83ccd0885112a39fd815a0e2db181047e8c3",
+      "p1_sha256": "dbdfb7c5d6b30989f68a8bb41ff42b4556582e6fe2d8bea2c6b5bfffff27e4ca",
+      "polls_outside_axis_80": 1919,
+      "max_abs_axis": 128,
+      "ttc_first_poll": 5780,
+      "contact_polls": [
+        6019,
+        6040
+      ],
+      "contact_count": 22,
+      "exact_y_polls": null,
+      "exact_y_idle_polls": null,
+      "pitch_first": 38600,
+      "pitch_step": 200,
+      "pitch_last": 42800,
+      "final_position_bits": [
+        "0x449023bc",
+        "0xc5832eb9",
+        "0x44d6e586"
+      ],
+      "final_action": "0x00000386",
+      "final_camera_yaw": 29492,
+      "max_ttc_rise_per_poll": 69.0,
+      "jp_steps": 6078410520,
+      "jp_contact_vi": [
+        19350,
+        19452
+      ],
+      "jp_trace_sha256": "26dac9861f6841af37acd441663d76ad82fa5f63660399fb71d4dfa5ea8120f5",
+      "jp_events_sha256": "8613dcbee348d868eb631bfd74479ff8d441ba705a3b7d6505d389f0bae18326",
+      "mupen_trace_sha256": "0a32e091832683b0419eef5ece1a6da37d09295fb21c1d9802789e33cc10b5cd"
+    }
+  ]
+}
