@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wharlewts/sm64-ttc-upwarp/schemas/replay_checkpoints.schema.json",
+  "title": "JP Tick Tock Clock model replay checkpoints",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_utc", "rom_sha256", "source", "scope", "jp_probe_sha256", "mupen_observer_sha256", "replays"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "updated_utc": { "type": "string", "format": "date" },
+    "rom_sha256": { "$ref": "#/$defs/digest" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publication", "additional_file_id", "source_movie_sha256", "leading_neutral_polls", "copied_source_polls", "tail_start_poll"],
+      "properties": {
+        "publication": { "const": "https://tasvideos.org/4490M" },
+        "additional_file_id": { "const": 12639 },
+        "source_movie_sha256": { "$ref": "#/$defs/digest" },
+        "leading_neutral_polls": { "const": 1 },
+        "copied_source_polls": { "const": 5522 },
+        "tail_start_poll": { "const": 5523 }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "save", "input", "retail_controller_feasibility", "evidence", "level", "slot", "slot_address", "center_xyz", "target_y_bits", "idle_action",
+        "boots_per_backend", "matched_fields", "jp_backing_timer_delta"],
+      "properties": {
+        "start": { "const": "power_on" },
+        "save": { "const": "erased" },
+        "input": { "const": "fixed_signed_byte_p1_m64_v3" },
+        "retail_controller_feasibility": { "const": "unverified" },
+        "evidence": { "const": "model_contact_only" },
+        "level": { "const": 14 },
+        "slot": { "const": 46 },
+        "slot_address": { "const": "0x80342e58" },
+        "center_xyz": { "const": [1102, -4233, 1682] },
+        "target_y_bits": { "const": "0xc5837800" },
+        "idle_action": { "const": "0x0c400201" },
+        "boots_per_backend": { "const": 2 },
+        "matched_fields": { "const": "observed_p1_gameplay_fields" },
+        "jp_backing_timer_delta": { "const": -1 }
+      }
+    },
+    "jp_probe_sha256": { "$ref": "#/$defs/digest" },
+    "mupen_observer_sha256": { "$ref": "#/$defs/digest" },
+    "replays": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/replay" }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "word": { "type": "string", "pattern": "^0x[a-f0-9]{8}$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "pitch": { "type": "integer", "minimum": 0, "maximum": 65535 },
+    "pair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/count" } },
+    "optional_range": { "oneOf": [{ "$ref": "#/$defs/pair" }, { "type": "null" }] },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "clock_speed", "polls", "movie_sha256", "p1_sha256", "polls_outside_axis_80", "max_abs_axis",
+        "ttc_first_poll", "contact_polls", "contact_count", "exact_y_polls", "exact_y_idle_polls",
+        "pitch_first", "pitch_step", "pitch_last", "final_position_bits", "final_action", "final_camera_yaw",
+        "max_ttc_rise_per_poll", "jp_steps", "jp_contact_vi", "jp_trace_sha256", "jp_events_sha256", "mupen_trace_sha256"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "clock_speed": { "enum": [0, 3] },
+        "polls": { "type": "integer", "minimum": 5524 },
+        "movie_sha256": { "$ref": "#/$defs/digest" },
+        "p1_sha256": { "$ref": "#/$defs/digest" },
+        "polls_outside_axis_80": { "$ref": "#/$defs/count" },
+        "max_abs_axis": { "type": "integer", "minimum": 0, "maximum": 128 },
+        "ttc_first_poll": { "$ref": "#/$defs/count" },
+        "contact_polls": { "$ref": "#/$defs/pair" },
+        "contact_count": { "type": "integer", "minimum": 1 },
+        "exact_y_polls": { "$ref": "#/$defs/optional_range" },
+        "exact_y_idle_polls": { "$ref": "#/$defs/optional_range" },
+        "pitch_first": { "$ref": "#/$defs/pitch" },
+        "pitch_step": { "type": "integer", "enum": [0, 200] },
+        "pitch_last": { "$ref": "#/$defs/pitch" },
+        "final_position_bits": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/word" } },
+        "final_action": { "$ref": "#/$defs/word" },
+        "final_camera_yaw": { "type": "integer", "minimum": -32768, "maximum": 32767 },
+        "max_ttc_rise_per_poll": { "type": "number", "minimum": 0 },
+        "jp_steps": { "type": "integer", "minimum": 1 },
+        "jp_contact_vi": { "$ref": "#/$defs/pair" },
+        "jp_trace_sha256": { "$ref": "#/$defs/digest" },
+        "jp_events_sha256": { "$ref": "#/$defs/digest" },
+        "mupen_trace_sha256": { "$ref": "#/$defs/digest" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "clock_speed": { "const": 3 } } },
+          "then": { "properties": { "pitch_step": { "const": 0 } } },
+          "else": { "properties": { "pitch_step": { "const": 200 } } }
+        }
+      ]
+    }
+  }
+}
